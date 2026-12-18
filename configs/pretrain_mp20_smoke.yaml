@@ -1,0 +1,47 @@
+model:
+  precision: 32
+  o3_backend: e3nn
+  units: real
+  edge_cutoff: 5.0
+  num_edge_rbf: 4
+  num_edge_poly_cutoff: 6
+  vel_max: 0.1
+  num_vel_rbf: 4
+  max_rotation_order: 2
+  num_hidden_channels: 8
+  num_mp_layers: 2
+  avg_num_neighbors: 10.0
+  edge_mlp_kwargs:
+    n_neurons: [8]
+    activation: silu
+  vel_mlp_kwargs:
+    n_neurons: [8]
+    activation: silu
+  conserve_ang_mom: false
+  net_lin_mom: [0.0, 0.0, 0.0]
+  net_ang_mom: [0.0, 0.0, 0.0]
+head:
+  embedding_dim: 8
+data:
+  cache_dir: /mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/cache_smoke_rc5_min8_v1
+  temperature: [300.0, 300.0]
+  draws_per_epoch: 4
+  validation_draws: 1
+loss:
+  static_weight: 0.2
+training:
+  output: runs/mp20_smoke
+  device: cpu
+  seed: 42
+  epochs: 1
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  max_edges: 4000
+  max_nodes: 64
+  max_queries: 256
+  gradient_accumulation: 1
+  max_grad_norm: 1.0
+  normalization_structures: 8
+  num_workers: 0
+  cpu_threads: 1
+  log_every: 1

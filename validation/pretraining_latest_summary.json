@@ -1,0 +1,88 @@
+{
+  "static": {
+    "42": {
+      "completed_epochs": 1000,
+      "first_val_loss": 0.6764110117049779,
+      "latest_val_loss": 0.0693793654047105,
+      "best_val_loss": 0.06764569691134674,
+      "loss_drop_percent_from_first_logged": 89.74301656771802,
+      "checkpoint_files": [
+        "epoch0500.pt",
+        "epoch1000.pt"
+      ],
+      "val_ep100": 0.14215187215053915,
+      "val_ep250": 0.09852021951119302,
+      "val_ep500": 0.07883854898246377,
+      "val_ep750": 0.07134589431283331,
+      "val_ep1000": 0.0693793654047105,
+      "improvement500to1000_percent": 11.998170564830279
+    },
+    "43": {
+      "completed_epochs": 1000,
+      "first_val_loss": 0.47275807890381205,
+      "latest_val_loss": 0.051395080586700934,
+      "best_val_loss": 0.051114793325264356,
+      "loss_drop_percent_from_first_logged": 89.12867217290689,
+      "checkpoint_files": [
+        "epoch0500.pt",
+        "epoch1000.pt"
+      ],
+      "val_ep100": 0.1104148130492967,
+      "val_ep250": 0.07379504818463109,
+      "val_ep500": 0.05949912544009013,
+      "val_ep750": 0.05417078907787893,
+      "val_ep1000": 0.051395080586700934,
+      "improvement500to1000_percent": 13.62044365097297
+    }
+  },
+  "temporal": {
+    "42": {
+      "completed_epochs": 194,
+      "first_val_loss": 2.2795345803079043,
+      "latest_val_loss": 0.26584862605099646,
+      "best_val_loss": 0.26584862605099646,
+      "loss_drop_percent_from_first_logged": 88.33759187741353,
+      "checkpoint_files": [],
+      "latest_time_losses": [
+        0.1276554543558089,
+        0.1284433165017914,
+        0.14794302688858366
+      ],
+      "predicted_taylor": [
+        0.1276554614405976,
+        0.15477047372208882,
+        0.25405128013768097
+      ],
+      "future_improvements_over_predicted_taylor_percent": [
+        17.010452050157443,
+        41.76647060845071
+      ],
+      "recent_epoch_minutes": 6.996189182428643,
+      "hours_to_ep250_estimate": 6.529776570266733
+    },
+    "43": {
+      "completed_epochs": 198,
+      "first_val_loss": 1.6975729478621226,
+      "latest_val_loss": 0.17466554714300858,
+      "best_val_loss": 0.17355693229528185,
+      "loss_drop_percent_from_first_logged": 89.71086648364786,
+      "checkpoint_files": [],
+      "latest_time_losses": [
+        0.0831781554962073,
+        0.08527918447480708,
+        0.0976955988187955
+      ],
+      "predicted_taylor": [
+        0.08317815954407864,
+        0.11258669075598549,
+        0.19335863251368124
+      ],
+      "future_improvements_over_predicted_taylor_percent": [
+        24.254648660349442,
+        49.474405384055984
+      ],
+      "recent_epoch_minutes": 6.624012948165958,
+      "hours_to_ep250_estimate": 5.740811221743829
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-18T03:41:17.190621+00:00",
+  "jobs": [
+    {
+      "kind": "paper1500",
+      "seed": 43,
+      "job_id": "trajcast-quartz1500-r-s43-20261218033941-17172381",
+      "scheduler": "12-18 11:41:13 [INFO] rjob trajcast-quartz1500-r-s43-20261218033941-17172381 (showname=trajcast-quartz1500-r-s43-20261218033941): Inqueue\n12-18 11:41:13 [INFO]   |- task t0: 1 replicas {'active': 0, 'succeeded': 0, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-18 11:41:13 [INFO]        |- replica trajcast-quartz1500-r-s43-20261218033941-17172381-89rn8: STARTING, \n"
+    },
+    {
+      "kind": "paper1500",
+      "seed": 42,
+      "job_id": "trajcast-quartz1500-r-s42-20261218033941-29682539",
+      "scheduler": "12-18 11:41:15 [INFO] rjob trajcast-quartz1500-r-s42-20261218033941-29682539 (showname=trajcast-quartz1500-r-s42-20261218033941): Inqueue\n12-18 11:41:15 [INFO]   |- task t0: 1 replicas {'active': 0, 'succeeded': 0, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-18 11:41:15 [INFO]        |- replica trajcast-quartz1500-r-s42-20261218033941-29682539-m6hsv: STARTING, \n"
+    },
+    {
+      "kind": "lowlr1500",
+      "seed": 43,
+      "job_id": "trajcast-quartz-lowlr-r-20261218033941-35230340",
+      "scheduler": "12-18 11:41:17 [INFO] rjob trajcast-quartz-lowlr-r-20261218033941-35230340 (showname=trajcast-quartz-lowlr-r-20261218033941): Inqueue\n12-18 11:41:17 [INFO]   |- task t0: 1 replicas {'active': 0, 'succeeded': 0, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-18 11:41:17 [INFO]        |- replica trajcast-quartz-lowlr-r-20261218033941-35230340-zvl2c: STARTING, \n"
+    }
+  ]
+}

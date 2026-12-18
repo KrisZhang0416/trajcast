@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="9" time="183.195" timestamp="2026-12-17T14:32:39.255306+08:00" hostname="zhangyusu"><testcase classname="tests.test_geometry_pretraining" name="test_directional_derivatives_and_velocity_identities" time="0.977" /><testcase classname="tests.test_geometry_pretraining" name="test_labels_rotation_reflection_and_permutation[False]" time="0.048" /><testcase classname="tests.test_geometry_pretraining" name="test_labels_rotation_reflection_and_permutation[True]" time="0.029" /><testcase classname="tests.test_geometry_pretraining" name="test_periodic_self_images_supercell_and_crossing_boundary" time="0.061" /><testcase classname="tests.test_geometry_pretraining" name="test_reproducible_online_labels_and_mixed_species_batch" time="120.315"><failure message="RuntimeError: DataLoader timed out after 120 seconds">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-7/test_reproducible_online_label0')
+
+    def test_reproducible_online_labels_and_mixed_species_batch(tmp_path):
+        dataset = write_cache(tmp_path)
+        first = dataset[0]
+        torch.testing.assert_close(first.velocities, dataset[0].velocities)
+        assert not torch.equal(first.velocities, dataset[1].velocities)
+        dataset.set_epoch(1)
+        assert not torch.equal(first.velocities, dataset[0].velocities)
+        batch = collate_geometry([dataset[0], dataset[2]])
+        assert batch.geometry_targets.shape == (6, 18)
+        assert batch.center_index.tolist() == [0, 0, 1, 1, 2, 3]
+        assert batch.query_species.tolist() == [0, 1, 0, 1, 0, 0]
+        sampler = EdgeBudgetBatchSampler(dataset, max_edges=100, max_nodes=2, max_queries=4)
+        indices = list(sampler)
+        assert sorted(index for part in indices for index in part) == list(
+            range(len(dataset))
+        )
+        assert len(indices) == len(dataset)
+        # DataLoader worker assignment must not change any velocity draw.
+        from torch.utils.data import DataLoader
+    
+        serial = list(
+            DataLoader(dataset, batch_size=1, collate_fn=collate_geometry, num_workers=0)
+        )
+&gt;       workers = list(
+            DataLoader(
+                dataset,
+                batch_size=1,
+                collate_fn=collate_geometry,
+                num_workers=2,
+                multiprocessing_context="spawn",
+                timeout=120,
+            )
+        )
+
+tests/test_geometry_pretraining.py:274: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv-cpu/lib/python3.10/site-packages/torch/utils/data/dataloader.py:708: in __next__
+    data = self._next_data()
+.venv-cpu/lib/python3.10/site-packages/torch/utils/data/dataloader.py:1458: in _next_data
+    idx, data = self._get_data()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;torch.utils.data.dataloader._MultiProcessingDataLoaderIter object at 0x7fec42dbc460&gt;
+
+    def _get_data(self):
+        # Fetches data from `self._data_queue`.
+        #
+        # We check workers' status every `MP_STATUS_CHECK_INTERVAL` seconds,
+        # which we achieve by running `self._try_get_data(timeout=MP_STATUS_CHECK_INTERVAL)`
+        # in a loop. This is the only mechanism to detect worker failures for
+        # Windows. For other platforms, a SIGCHLD handler is also used for
+        # worker failure detection.
+        #
+        # If `pin_memory=True`, we also need check if `pin_memory_thread` had
+        # died at timeouts.
+        if self._timeout &gt; 0:
+            success, data = self._try_get_data(self._timeout)
+            if success:
+                return data
+            else:
+&gt;               raise RuntimeError(
+                    f"DataLoader timed out after {self._timeout} seconds"
+E                   RuntimeError: DataLoader timed out after 120 seconds
+
+.venv-cpu/lib/python3.10/site-packages/torch/utils/data/dataloader.py:1405: RuntimeError</failure></testcase><testcase classname="tests.test_geometry_pretraining" name="test_head_equivariance_gradients_overfit_and_transfer" time="22.236" /><testcase classname="tests.test_temporal_pretraining" name="test_current_labels_unchanged_and_future_derivative" time="0.058" /><testcase classname="tests.test_temporal_pretraining" name="test_temporal_rotation_and_rebuilt_cutoff_edges" time="0.069" /><testcase classname="tests.test_temporal_pretraining" name="test_model_no_future_input_and_frozen_current" time="5.104" /></testsuite></testsuites>

@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-16T13:11:01.052744+00:00",
+  "jobs": [
+    {
+      "seed": 43,
+      "job_id": "trajcast-quartz-s43-1216-091601-33844520",
+      "get": "12-16 21:10:56 [INFO] rjob trajcast-quartz-s43-1216-091601-33844520 (showname=trajcast-quartz-s43-1216-091601): Inqueue\n12-16 21:10:56 [INFO]   |- task t0: 1 replicas {'active': 0, 'succeeded': 0, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-16 21:10:56 [INFO]        |- replica trajcast-quartz-s43-1216-091601-33844520-bqcdq: STARTING, \n",
+      "get_returncode": 0,
+      "events": "12-16 12:12:00: 1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is trajcast-quartz-s43-1216-091601-33844520-bqcdq: 0/1942 nodes are unavailable: 1 resourcepool ailab-ailab-L1-Less8-pool-01: fragment node limit 99/88 reached (pool: 344 full nodes/limit 356, 62 four GPU nodes/limit 62, 99 fragment nodes/limit 88, 0 mixed, 1 free), 1428 task node selector does not match node labels, 3 node(s) had untolerated taint {node.brainpp.cn/maintenance: true}, 502 Insufficient cpu, 8 node(s) were unschedulable. ()\n12-16 12:44:29: 1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is trajcast-quartz-s43-1216-091601-33844520-bqcdq: 0/1942 nodes are unavailable: 1 resourcepool ailab-ailab-L1-Less8-pool-01: fragment node limit 99/88 reached (pool: 344 full nodes/limit 356, 62 four GPU nodes/limit 62, 99 fragment nodes/limit 88, 0 mixed, 1 free), 1428 task node selector does not match node labels, 3 node(s) had untolerated taint {node.brainpp.cn/maintenance: true}, 502 Insufficient cpu, 8 node(s) were unschedulable. ()\n",
+      "events_returncode": 0
+    },
+    {
+      "seed": 42,
+      "job_id": "trajcast-quartz-s42-1216-091601-38335691",
+      "get": "12-16 21:10:59 [INFO] rjob trajcast-quartz-s42-1216-091601-38335691 (showname=trajcast-quartz-s42-1216-091601): Inqueue\n12-16 21:10:59 [INFO]   |- task t0: 1 replicas {'active': 0, 'succeeded': 0, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-16 21:10:59 [INFO]        |- replica trajcast-quartz-s42-1216-091601-38335691-xc7fr: STARTING, \n",
+      "get_returncode": 0,
+      "events": "12-16 12:44:29: 1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is trajcast-quartz-s42-1216-091601-38335691-xc7fr: 0/1942 nodes are unavailable: 1 resourcepool ailab-ailab-L1-Less8-pool-01: fragment node limit 99/88 reached (pool: 344 full nodes/limit 356, 62 four GPU nodes/limit 62, 99 fragment nodes/limit 88, 0 mixed, 1 free), 1428 task node selector does not match node labels, 3 node(s) had untolerated taint {node.brainpp.cn/maintenance: true}, 502 Insufficient cpu, 8 node(s) were unschedulable. ()\n12-16 12:12:00: 1/1 tasks in gang unschedulable: pod group is not ready, 1 Pending, 1 minAvailable; Pending: 1 Unschedulable. Origin reason is trajcast-quartz-s42-1216-091601-38335691-xc7fr: 0/1942 nodes are unavailable: 1 resourcepool ailab-ailab-L1-Less8-pool-01: fragment node limit 99/88 reached (pool: 344 full nodes/limit 356, 62 four GPU nodes/limit 62, 99 fragment nodes/limit 88, 0 mixed, 1 free), 1428 task node selector does not match node labels, 3 node(s) had untolerated taint {node.brainpp.cn/maintenance: true}, 502 Insufficient cpu, 8 node(s) were unschedulable. ()\n",
+      "events_returncode": 0
+    }
+  ]
+}

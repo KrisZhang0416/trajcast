@@ -1,0 +1,7 @@
+{
+  "resumed_vs_uninterrupted_weights_identical": true,
+  "compared_state_tensors": 101,
+  "different_keys": [],
+  "global_step": 4,
+  "epochs_completed": 2
+}

@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-17T07:38:16.142179+00:00",
+  "jobs": [
+    {
+      "job_id": "trajcast-geopt-1000-s42-140339-77554780",
+      "status": "12-17 15:38:12 [INFO] rjob trajcast-geopt-1000-s42-140339-77554780 (showname=trajcast-geopt-1000-s42-140339): Succeeded\n12-17 15:38:12 [INFO]   |- task t0: 1 replicas {'active': 0, 'succeeded': 1, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-17 15:38:12 [INFO]        |- replica trajcast-geopt-1000-s42-140339-77554780-gw7ww: SUCCEED, gpu-lg-cmc-h-h200-0819.host.h.pjlab.org.cn\n"
+    },
+    {
+      "job_id": "trajcast-geopt-1000-s43-140339-80873135",
+      "status": "12-17 15:38:13 [INFO] rjob trajcast-geopt-1000-s43-140339-80873135 (showname=trajcast-geopt-1000-s43-140339): Succeeded\n12-17 15:38:13 [INFO]   |- task t0: 1 replicas {'active': 0, 'succeeded': 1, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-17 15:38:13 [INFO]        |- replica trajcast-geopt-1000-s43-140339-80873135-bgn8c: SUCCEED, gpu-lg-cmc-h-h200-2518.host.h.pjlab.org.cn\n"
+    },
+    {
+      "job_id": "trajcast-temporal-rand-s42-063237-85351561",
+      "status": "12-17 15:38:14 [INFO] rjob trajcast-temporal-rand-s42-063237-85351561 (showname=trajcast-temporal-rand-s42-063237): Running\n12-17 15:38:14 [INFO]   |- task t0: 1 replicas {'active': 1, 'succeeded': 0, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-17 15:38:14 [INFO]        |- replica trajcast-temporal-rand-s42-063237-85351561-lpchx: RUNNING, gpu-lg-cmc-h-h200-0076.host.h.pjlab.org.cn\n"
+    },
+    {
+      "job_id": "trajcast-temporal-rand-s43-063237-88432648",
+      "status": "12-17 15:38:16 [INFO] rjob trajcast-temporal-rand-s43-063237-88432648 (showname=trajcast-temporal-rand-s43-063237): Running\n12-17 15:38:16 [INFO]   |- task t0: 1 replicas {'active': 1, 'succeeded': 0, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-17 15:38:16 [INFO]        |- replica trajcast-temporal-rand-s43-063237-88432648-xsxrn: RUNNING, gpu-l-lg-cmc-h-h200-0384.host.h.pjlab.org.cn\n"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/temporal-3time-20261216-050840",
+  "project": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/temporal-3time-20261216-050840/source",
+  "namespace": "ailab-ai4chem",
+  "charged_group": "ai4chem_gpu_pool",
+  "times_fs": [
+    0,
+    5,
+    10
+  ],
+  "new_stage_epochs": 1000,
+  "save_epochs": [
+    250,
+    500,
+    750,
+    1000
+  ],
+  "initialize_epoch": 500,
+  "runs": [
+    {
+      "seed": 42,
+      "name": "trajcast-temporal-s42-050840",
+      "output": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/temporal-3time-20261216-050840/seed42",
+      "initialize": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/1000ep-20261215-140339/seed42/pretraining/epoch0500.pt",
+      "pilot_initialize": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/20261215-075916/seed42/pretraining/best.pt",
+      "pilot_sha256": "e880f124cca0c89f2ffd410be6ebd26b9dc7219f9b765f23f5a7858483f378ed",
+      "source_job_id": "trajcast-geopt-1000-s42-140339-77554780"
+    },
+    {
+      "seed": 43,
+      "name": "trajcast-temporal-s43-050840",
+      "output": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/temporal-3time-20261216-050840/seed43",
+      "initialize": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/1000ep-20261215-140339/seed43/pretraining/epoch0500.pt",
+      "pilot_initialize": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/20261215-075916/seed43/pretraining/best.pt",
+      "pilot_sha256": "660a9d95a134ed288d69f0b384d31381f49f1440455577f157e0a3ea499f7253",
+      "source_job_id": "trajcast-geopt-1000-s43-140339-80873135"
+    }
+  ]
+}

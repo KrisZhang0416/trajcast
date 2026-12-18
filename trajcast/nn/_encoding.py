@@ -57,7 +57,8 @@ class OneHotAtomTypeEncoding(GraphModuleIrreps, torch.nn.Module):
         one_hot = torch.nn.functional.one_hot(
             type_numbers, num_classes=self.number_of_species
         )
-        data[self.output_field] = one_hot.to(torch.float)
+        # Match the configured model precision, including paper float64 runs.
+        data[self.output_field] = one_hot.to(torch.get_default_dtype())
 
         return data
 

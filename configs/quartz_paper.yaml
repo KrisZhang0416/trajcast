@@ -1,0 +1,27 @@
+# Training settings from arXiv:2503.23794v1; architecture remains transferable.
+max_epochs: 1500
+batch_size: 2
+gradient_accumulation: 1
+precision: 64
+optimizer: adam
+amsgrad: true
+learning_rate: 0.01
+weight_decay: 0.0
+max_grad_norm: 0.5
+scheduler_factor: 0.8
+scheduler_patience_epochs: 20
+scheduler_min_lr: 0.0001
+early_stopping_enabled: false
+num_workers: 2
+log_interval_steps: 250
+checkpoint_every_epochs: 250
+rollout_timestep_fs: 30.0
+rollout_temperature_K: 300.0
+rollout_thermostat_damping_fs: 75.0
+rollout_production_steps: 500000
+rollout_equilibration_steps: 50000
+rollout_gate_steps: 3334
+rollout_replicas: 3
+rollout_seed: 1705
+rollout_positions_save_every: 10
+rollout_velocity_save_every: 1

@@ -48,6 +48,18 @@ def CH3SCH3(type_mapper: Optional[Dict] = {}) -> Union[ase.Atoms, AtomicGraph]:
 
 
 class TestOneHotAtomTypeEncoding(unittest.TestCase):
+    def test_respects_default_precision(self):
+        previous=torch.get_default_dtype()
+        try:
+            for dtype in (torch.float32,torch.float64):
+                torch.set_default_dtype(dtype)
+                graph=AtomicGraph(atom_types=torch.tensor([[0],[2],[1]]))
+                encoded=OneHotAtomTypeEncoding(number_of_species=3)(graph)[ATOM_TYPE_EMBEDDING_KEY]
+                self.assertEqual(encoded.dtype,dtype)
+                torch.testing.assert_close(encoded,torch.eye(3,dtype=dtype)[[0,2,1]])
+        finally:
+            torch.set_default_dtype(previous)
+
     def test_returns_correctly_encoded_vector(self):
         _, graph = HCN()
         one_hot = OneHotAtomTypeEncoding(number_of_species=3)

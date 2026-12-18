@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-17T06:46:33.017625+00:00",
+  "pipeline": {
+    "passed": true,
+    "precision": 64,
+    "raw_labels_exact": true,
+    "paper_adam_amsgrad": true,
+    "early_stopping_disabled_tested": true,
+    "paired_heads_and_sample_order": true,
+    "four_training_cases": true,
+    "periodic_predictions_invariant": true,
+    "trajectory_velocity_every_step": true,
+    "vdos_frequency_units_tested": true,
+    "official_checkpoint_loads": true,
+    "scientific_result": false
+  },
+  "resume": {
+    "passed": true,
+    "completed_epochs": 3,
+    "steps": 6
+  },
+  "backbone_regression": {
+    "passed": 9,
+    "initial_sandbox_failure": "local IPC socket permission denied",
+    "retry_passed_xml": "validation/quartz_paper_dataloader_regression.xml",
+    "original_xml": "validation/quartz_paper_backbone_regression.xml"
+  },
+  "onehot_precision_regression": "validation/quartz_paper_precision_test.xml"
+}

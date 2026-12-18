@@ -1,0 +1,39 @@
+{
+  "raw_data_directory": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20",
+  "source_revision": "f857f598d6f6cca5dc1ea0582d228f12dcc2c2ea",
+  "raw_split_structures": {
+    "train.csv": 27136,
+    "val.csv": 9047,
+    "test.csv": 9046
+  },
+  "training_vocabulary_size": 88,
+  "smoke_cache_structures": {
+    "train": 16,
+    "val": 16
+  },
+  "smoke_preprocessing_seconds": 1.8953749570064247,
+  "speed_and_derivative_labels": "online per training sample; validation seeds fixed",
+  "completed_smoke_epochs": 2,
+  "smoke_optimizer_steps": 4,
+  "resume_check": {
+    "resumed_vs_uninterrupted_weights_identical": true,
+    "compared_state_tensors": 101,
+    "different_keys": [],
+    "global_step": 4,
+    "epochs_completed": 2
+  },
+  "full_pretraining_started": false,
+  "downstream_md_finetuning_started": false,
+  "limitations": [
+    "single-device e3nn backend",
+    "full crystallographic-equivalence matching not implemented",
+    "smoke training does not establish MD transfer benefits"
+  ],
+  "pytest": {
+    "tests": "6",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "49.332"
+  }
+}

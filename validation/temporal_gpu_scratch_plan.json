@@ -1,0 +1,36 @@
+{
+  "root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/temporal-scratch-3time-20261216-063237",
+  "project": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/temporal-scratch-3time-20261216-063237/source",
+  "namespace": "ailab-ai4chem",
+  "charged_group": "ai4chem_gpu_pool",
+  "initialization_mode": "random",
+  "initialize_epoch": 0,
+  "new_stage_epochs": 1000,
+  "times_fs": [
+    0,
+    5,
+    10
+  ],
+  "save_epochs": [
+    250,
+    500,
+    750,
+    1000
+  ],
+  "cancelled_jobs": [
+    "trajcast-temporal-s42-050840-89691723",
+    "trajcast-temporal-s43-050840-94334783"
+  ],
+  "runs": [
+    {
+      "seed": 42,
+      "name": "trajcast-temporal-rand-s42-063237",
+      "output": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/temporal-scratch-3time-20261216-063237/seed42"
+    },
+    {
+      "seed": 43,
+      "name": "trajcast-temporal-rand-s43-063237",
+      "output": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/temporal-scratch-3time-20261216-063237/seed43"
+    }
+  ]
+}

@@ -168,9 +168,27 @@ class EfficientTrajCastModel(AbstractModel):
         self._build_model()
 
     def forward(self, data: AtomicGraph) -> AtomicGraph:
+        data = self.forward_features(data, normalize_targets=True)
+        data = self._int_out.LinearCompression(data)
+        data = self._int_out.LinearReadOut(data)
+
+        if self.o3_backend == "cueq":
+            data.target = self._transpose_output(data.target)
+
+        return self._conservation(data)
+
+    def forward_features(
+        self, data: AtomicGraph, normalize_targets: bool = False
+    ) -> AtomicGraph:
+        """Return node irreps before MD compression, readout and constraints.
+
+        Geometry pre-training uses this interface without requiring MD targets.
+        The default MD forward still normalizes its reference targets as before.
+        """
         data.compute_edge_vectors()
-        # perform encoding
-        data = self._encoding(data)
+        for name, layer in self._encoding.named_children():
+            if name != "Normalization" or normalize_targets:
+                data = layer(data)
 
         # now we create the initial features by concatenating the following:
         # atom_type_embedding (Irreps: num_chem_elementsx0e)
@@ -184,13 +202,10 @@ class EfficientTrajCastModel(AbstractModel):
             ),
             dim=1,
         )
-        # now we can do the rest of the forward, i.e. interaction + readout
-        data = self._int_out(data)
-
-        if self.o3_backend == "cueq":
-            data.target = self._transpose_output(data.target)
-
-        data = self._conservation(data)
+        for name, layer in self._int_out.named_children():
+            if name in ("LinearCompression", "LinearReadOut"):
+                break
+            data = layer(data)
         return data
 
     def _build_model(self) -> torch.nn.Sequential:

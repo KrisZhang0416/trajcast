@@ -1,0 +1,47 @@
+model:
+  precision: 32
+  o3_backend: e3nn
+  units: real
+  edge_cutoff: 5.0
+  num_edge_rbf: 8
+  num_edge_poly_cutoff: 6
+  vel_max: 0.1
+  num_vel_rbf: 8
+  max_rotation_order: 2
+  num_hidden_channels: 32
+  num_mp_layers: 3
+  avg_num_neighbors: 10.0
+  edge_mlp_kwargs:
+    n_neurons: [32, 32]
+    activation: silu
+  vel_mlp_kwargs:
+    n_neurons: [32, 32]
+    activation: silu
+  conserve_ang_mom: false
+  net_lin_mom: [0.0, 0.0, 0.0]
+  net_ang_mom: [0.0, 0.0, 0.0]
+head:
+  embedding_dim: 32
+data:
+  cache_dir: /mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/cache_rc5_min8
+  temperature: [300.0, 300.0]
+  draws_per_epoch: 4
+  validation_draws: 1
+loss:
+  static_weight: 0.2
+training:
+  output: runs/mp20_seed42
+  device: cuda
+  seed: 42
+  epochs: 10
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  max_edges: 40000
+  max_nodes: 2048
+  max_queries: 8192
+  gradient_accumulation: 4
+  max_grad_norm: 1.0
+  normalization_structures: 512
+  num_workers: 4
+  cpu_threads: 1
+  log_every: 20

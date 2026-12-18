@@ -1,0 +1,67 @@
+{
+  "root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-repair-20261218-033941",
+  "cache": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/cache_rc5_float64",
+  "raw": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD",
+  "reference": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-repair-20261218-033941/source/configs/quartz_low_lr_references.json",
+  "seeds": [
+    43,
+    42
+  ],
+  "cases": [
+    "ft_full",
+    "ft_half"
+  ],
+  "training_protocol": "arxiv:2503.23794v1 Training",
+  "max_epochs": 1500,
+  "architecture": "retained pretraining-compatible 32-channel 3-layer rc5 vel_max0.1 88-element backbone; converted to float64",
+  "previous_study": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601",
+  "half_indices_sha256": "e4ae282516b9bafb2600736fc085863811b6c36a38c92b6da32e198fd194b6da",
+  "deviations": [
+    "backbone retained for epoch500 transfer",
+    "two seeds as requested, paper learning curves used three",
+    "shared validation1250 retained in both fractions; paper uses25percent of train size",
+    "paired released data does not include continuous reference MD trajectory or exact force-field input",
+    "User explicitly requires all1500epochs, disabling paper early stopping",
+    "Fine-tuning uses separate backbone1e-4 and MD-readout1e-3 rates, floors1e-6/1e-5"
+  ],
+  "early_stopping_enabled": false,
+  "user_confirmed_architecture": "32 channels,3 layers; exactly1500epochs;no early stopping",
+  "checkpoint_policy": "best validation, latest, epoch250/500/750/1000/1250/1500, final",
+  "official_control": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control",
+  "gpu_jobs": 1,
+  "initialization": "epoch500 backbone plus fresh MD head and Adam states",
+  "learning_rates": {
+    "backbone": 0.0001,
+    "md_head": 0.001
+  },
+  "minimum_learning_rates": {
+    "backbone": 1e-06,
+    "md_head": 1e-05
+  },
+  "baseline_reference_study": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-repair-20261218-033941",
+  "training_order": [
+    {
+      "seed": 43,
+      "case": "ft_full",
+      "fraction": "full"
+    },
+    {
+      "seed": 43,
+      "case": "ft_half",
+      "fraction": "half"
+    },
+    {
+      "seed": 42,
+      "case": "ft_full",
+      "fraction": "full"
+    },
+    {
+      "seed": 42,
+      "case": "ft_half",
+      "fraction": "half"
+    }
+  ],
+  "snapshot": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-repair-20261218-033941/source",
+  "replaces_study": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549",
+  "repair": "NumPy-compatible trapezoidal integration only"
+}

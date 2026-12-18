@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="39.704" timestamp="2026-12-17T14:30:01.169751+08:00" hostname="zhangyusu"><testcase classname="tests.unit.nn.test_encoding.TestOneHotAtomTypeEncoding" name="test_respects_default_precision" time="0.014" /></testsuite></testsuites>

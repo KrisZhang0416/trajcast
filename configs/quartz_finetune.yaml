@@ -1,0 +1,16 @@
+optimizer_steps: 20000
+learning_rate: 0.0003
+weight_decay: 0.00001
+batch_size: 4
+gradient_accumulation: 2
+max_grad_norm: 1.0
+validation_interval: 1000
+log_interval: 100
+num_workers: 2
+rollout_initial_states: 16
+rollout_time_ps: 100.0
+rollout_short_time_ps: 3.0
+rollout_save_every: 10
+thermostat_temperature_K: 300.0
+thermostat_damping_fs: 75.0
+rollout_seed: 1705

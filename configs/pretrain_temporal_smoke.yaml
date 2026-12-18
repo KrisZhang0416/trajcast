@@ -1,0 +1,14 @@
+epochs: 1000
+normalization_structures: 2
+num_workers: 0
+ramp_epochs: 10
+save_epochs:
+- 250
+- 500
+- 750
+- 1000
+times_fs:
+- 0.0
+- 5.0
+- 10.0
+warmup_epochs: 2

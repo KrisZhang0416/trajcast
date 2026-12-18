@@ -1,0 +1,7 @@
+times_fs: [0.0, 5.0, 10.0]
+epochs: 1000
+save_epochs: [250, 500, 750, 1000]
+warmup_epochs: 2
+ramp_epochs: 10
+normalization_structures: 512
+num_workers: 4

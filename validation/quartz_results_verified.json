@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-17T05:48:54.267990+00:00",
+  "study_root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601",
+  "cases_complete": 8,
+  "seed_status": {
+    "43": {
+      "stage": "succeeded",
+      "seed": 43,
+      "updated_at": "2026-12-16T19:13:16Z",
+      "results": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601/seed43/results.json"
+    },
+    "42": {
+      "stage": "succeeded",
+      "seed": 42,
+      "updated_at": "2026-12-16T19:15:44Z",
+      "results": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601/seed42/results.json"
+    }
+  },
+  "comparison": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601/comparison.json"
+}

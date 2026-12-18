@@ -1,0 +1,14 @@
+{
+  "random_initialization_verified": true,
+  "pretrained_checkpoint_loaded": false,
+  "initial_optimizer_state_count": 0,
+  "cpu_epochs": 3,
+  "all_times_joint_from_first_epoch": true,
+  "initial_state_sha256": "65a735d533ab777fcc969f1e94b122f3f87cfcbd5da718413331e529b7956cd9",
+  "save_epochs": [
+    250,
+    500,
+    750,
+    1000
+  ]
+}

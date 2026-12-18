@@ -1,0 +1,6 @@
+{
+  "checked_at": "2026-12-17T07:30:03.068906+00:00",
+  "job_id": "trajcast-quartz-lowlr-20261217072549-89127578",
+  "get": "12-17 15:30:04 [INFO] rjob trajcast-quartz-lowlr-20261217072549-89127578 (showname=trajcast-quartz-lowlr-20261217072549): Inqueue\n12-17 15:30:04 [INFO]   |- task t0: 1 replicas {'active': 0, 'succeeded': 0, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-17 15:30:04 [INFO]        |- replica trajcast-quartz-lowlr-20261217072549-89127578-8g5g6: STARTING, \n",
+  "events": "12-17 07:29:51: create rjob trajcast-quartz-lowlr-20261217072549-89127578 (1)\n12-17 07:29:52: Start replica/trajcast-quartz-lowlr-20261217072549-89127578-8g5g6 (1)\n12-17 07:29:52: submit event 2026-12-17T15:29:52+08:00 LifecycleStartingStarted: Pending -> Starting (1)\n12-17 07:29:53: submit event 2026-12-17T15:29:53+08:00 LifecycleInQueueStarted: Starting -> Inqueue (1)\n"
+}

@@ -1,0 +1,886 @@
+{
+  "checked_at": "2026-12-18T03:35:36.757473+00:00",
+  "pretraining": [
+    {
+      "kind": "static",
+      "seed": 42,
+      "root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/1000ep-20261215-140339/seed42",
+      "job_id": "trajcast-geopt-1000-s42-140339-77554780",
+      "status": {
+        "stage": "succeeded",
+        "updated_at": "2026-12-17T00:23:43Z",
+        "checkpoint": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/1000ep-20261215-140339/seed42/pretraining/epoch1000.pt"
+      },
+      "completed_epochs": 1000,
+      "latest_val": 0.0693793654047105,
+      "first_val": 0.6764110117049779,
+      "best_val": 0.06764569691134674,
+      "checkpoints": [
+        "epoch0500.pt",
+        "epoch1000.pt"
+      ],
+      "val500": 0.07883854898246377
+    },
+    {
+      "kind": "static",
+      "seed": 43,
+      "root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/1000ep-20261215-140339/seed43",
+      "job_id": "trajcast-geopt-1000-s43-140339-80873135",
+      "status": {
+        "stage": "succeeded",
+        "updated_at": "2026-12-16T22:34:27Z",
+        "checkpoint": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/1000ep-20261215-140339/seed43/pretraining/epoch1000.pt"
+      },
+      "completed_epochs": 1000,
+      "latest_val": 0.051395080586700934,
+      "first_val": 0.47275807890381205,
+      "best_val": 0.051114793325264356,
+      "checkpoints": [
+        "epoch0500.pt",
+        "epoch1000.pt"
+      ],
+      "val500": 0.05949912544009013
+    },
+    {
+      "kind": "temporal",
+      "seed": 42,
+      "root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/temporal-scratch-3time-20261216-063237/seed42",
+      "job_id": "trajcast-temporal-rand-s42-063237-85351561",
+      "status": {
+        "stage": "temporal_pretraining",
+        "updated_at": "2026-12-16T08:24:38Z",
+        "initialization_mode": "random",
+        "seed": 42,
+        "epochs": 1000,
+        "save_epochs": [
+          250,
+          500,
+          750,
+          1000
+        ],
+        "times_fs": [
+          0.0,
+          5.0,
+          10.0
+        ]
+      },
+      "completed_epochs": 370,
+      "latest_val": 0.2066287277096982,
+      "first_val": 2.2795345803079043,
+      "best_val": 0.20700888252896738,
+      "checkpoints": [
+        "epoch0250.pt"
+      ],
+      "time_losses": [
+        0.09866827897943883,
+        0.0996410547546037,
+        0.11704015234445336
+      ],
+      "taylor": [
+        0.09866828337607482,
+        0.13014773919634465,
+        0.23478760458334147
+      ],
+      "minutes_per_epoch": 6.640703111964588
+    },
+    {
+      "kind": "temporal",
+      "seed": 43,
+      "root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/MP-20/gpu_runs/temporal-scratch-3time-20261216-063237/seed43",
+      "job_id": "trajcast-temporal-rand-s43-063237-88432648",
+      "status": {
+        "stage": "temporal_pretraining",
+        "updated_at": "2026-12-16T09:03:34Z",
+        "initialization_mode": "random",
+        "seed": 43,
+        "epochs": 1000,
+        "save_epochs": [
+          250,
+          500,
+          750,
+          1000
+        ],
+        "times_fs": [
+          0.0,
+          5.0,
+          10.0
+        ]
+      },
+      "completed_epochs": 376,
+      "latest_val": 0.14586053032548402,
+      "first_val": 1.6975729478621226,
+      "best_val": 0.14423915959115394,
+      "checkpoints": [
+        "epoch0250.pt"
+      ],
+      "time_losses": [
+        0.06857483939875161,
+        0.07033256571072423,
+        0.08109485183249054
+      ],
+      "taylor": [
+        0.06857484232240738,
+        0.09831718069687873,
+        0.17948253772928377
+      ],
+      "minutes_per_epoch": 8.25156053589657
+    }
+  ],
+  "downstream": [
+    {
+      "kind": "short20k",
+      "root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601",
+      "runs": [
+        {
+          "seed": 43,
+          "case": "ft_full",
+          "training_complete.json": {
+            "steps": 20000,
+            "best_val_loss": 0.017395061483500916,
+            "seconds": 3216.128287446685
+          },
+          "metrics_rows": 21,
+          "last_metric": {
+            "step": 20000,
+            "val": {
+              "normalized_mse": 0.017395061483500916,
+              "displacement_mae_A": 0.005098073168939033,
+              "velocity_mae_A_per_fs": 0.0004720733503745907,
+              "ballistic_displacement_mae_A": 0.08455761447482639,
+              "ballistic_velocity_mae_A_per_fs": 0.004054989139337108,
+              "by_atomic_number": {
+                "8": {
+                  "displacement_mae_A": 0.00531604036755032,
+                  "velocity_mae_A_per_fs": 0.0005055479413197364
+                },
+                "14": {
+                  "displacement_mae_A": 0.004662138799973476,
+                  "velocity_mae_A_per_fs": 0.00040512416936733107
+                }
+              },
+              "atomic_components": 1215000,
+              "seconds": 7.496720080263913
+            },
+            "best_val_loss": 0.017395061483500916,
+            "learning_rate": 0.0003,
+            "elapsed_seconds": 3216.040022427216,
+            "completed_data_passes": 31
+          },
+          "test_errors.json": {
+            "normalized_mse": 0.015095936033460829,
+            "displacement_mae_A": 0.004722055444992128,
+            "velocity_mae_A_per_fs": 0.0004412415935178843,
+            "selected_step": 20000,
+            "partial_test": false
+          },
+          "assessment_complete.json": {
+            "completed": 12,
+            "short_passed": 15,
+            "total": 16,
+            "structure_l1_vs_reference": {
+              "Si-Si": 0.24301244018025506,
+              "Si-O": 0.30860721812652725,
+              "O-O": 0.1513165676306402,
+              "O-Si-O": 0.0011053801018500937,
+              "Si-O-Si": 0.0012840709901054527
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "case": "scratch_full",
+          "training_complete.json": {
+            "steps": 20000,
+            "best_val_loss": 0.022835198509938433,
+            "seconds": 3305.3397353356704
+          },
+          "metrics_rows": 21,
+          "last_metric": {
+            "step": 20000,
+            "val": {
+              "normalized_mse": 0.022835198509938433,
+              "displacement_mae_A": 0.005870694080399878,
+              "velocity_mae_A_per_fs": 0.0005389529330249676,
+              "ballistic_displacement_mae_A": 0.08455761447482639,
+              "ballistic_velocity_mae_A_per_fs": 0.004054989139337108,
+              "by_atomic_number": {
+                "8": {
+                  "displacement_mae_A": 0.006238947805946256,
+                  "velocity_mae_A_per_fs": 0.0005860517075032364
+                },
+                "14": {
+                  "displacement_mae_A": 0.0051341866881759075,
+                  "velocity_mae_A_per_fs": 0.0004447553747230106
+                }
+              },
+              "atomic_components": 1215000,
+              "seconds": 7.558334328234196
+            },
+            "best_val_loss": 0.022835198509938433,
+            "learning_rate": 0.0003,
+            "elapsed_seconds": 3305.249853098765,
+            "completed_data_passes": 31
+          },
+          "test_errors.json": {
+            "normalized_mse": 0.020330250029701263,
+            "displacement_mae_A": 0.005486218140449053,
+            "velocity_mae_A_per_fs": 0.0005104582118399349,
+            "selected_step": 20000,
+            "partial_test": false
+          },
+          "assessment_complete.json": {
+            "completed": 16,
+            "short_passed": 16,
+            "total": 16,
+            "structure_l1_vs_reference": {
+              "Si-Si": 0.5531274917031185,
+              "Si-O": 0.46188827654933257,
+              "O-O": 0.20237666371013624,
+              "O-Si-O": 0.003447402633829528,
+              "Si-O-Si": 0.0025596809429456924
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "case": "ft_half",
+          "training_complete.json": {
+            "steps": 20000,
+            "best_val_loss": 0.01761535601831758,
+            "seconds": 3177.488948154263
+          },
+          "metrics_rows": 21,
+          "last_metric": {
+            "step": 20000,
+            "val": {
+              "normalized_mse": 0.01761535601831758,
+              "displacement_mae_A": 0.005141648568832335,
+              "velocity_mae_A_per_fs": 0.0004751851969295078,
+              "ballistic_displacement_mae_A": 0.08455761447482639,
+              "ballistic_velocity_mae_A_per_fs": 0.004054989139337108,
+              "by_atomic_number": {
+                "8": {
+                  "displacement_mae_A": 0.005384058760419304,
+                  "velocity_mae_A_per_fs": 0.0005085375322235955
+                },
+                "14": {
+                  "displacement_mae_A": 0.004656828139740744,
+                  "velocity_mae_A_per_fs": 0.0004084805309036632
+                }
+              },
+              "atomic_components": 1215000,
+              "seconds": 7.1021231496706605
+            },
+            "best_val_loss": 0.01761535601831758,
+            "learning_rate": 0.0003,
+            "elapsed_seconds": 3177.410779275,
+            "completed_data_passes": 63
+          },
+          "test_errors.json": {
+            "normalized_mse": 0.015396977452093681,
+            "displacement_mae_A": 0.004782413086282864,
+            "velocity_mae_A_per_fs": 0.00044587120475101863,
+            "selected_step": 20000,
+            "partial_test": false
+          },
+          "assessment_complete.json": {
+            "completed": 0,
+            "short_passed": 14,
+            "total": 16,
+            "structure_l1_vs_reference": {
+              "Si-Si": 0.23881768203975198,
+              "Si-O": 0.20604871798210397,
+              "O-O": 0.0956072718734473,
+              "O-Si-O": 0.0016103389408944962,
+              "Si-O-Si": 0.002407916226434755
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "case": "scratch_half",
+          "training_complete.json": {
+            "steps": 20000,
+            "best_val_loss": 0.023397270064491302,
+            "seconds": 3201.353355203755
+          },
+          "metrics_rows": 21,
+          "last_metric": {
+            "step": 20000,
+            "val": {
+              "normalized_mse": 0.023397270064491302,
+              "displacement_mae_A": 0.00592209412688581,
+              "velocity_mae_A_per_fs": 0.0005468395594216178,
+              "ballistic_displacement_mae_A": 0.08455761447482639,
+              "ballistic_velocity_mae_A_per_fs": 0.004054989139337108,
+              "by_atomic_number": {
+                "8": {
+                  "displacement_mae_A": 0.006307416403735126,
+                  "velocity_mae_A_per_fs": 0.0005941342715127968
+                },
+                "14": {
+                  "displacement_mae_A": 0.005151449546107539,
+                  "velocity_mae_A_per_fs": 0.0004522501460563989
+                }
+              },
+              "atomic_components": 1215000,
+              "seconds": 7.748338203877211
+            },
+            "best_val_loss": 0.023397270064491302,
+            "learning_rate": 0.0003,
+            "elapsed_seconds": 3201.273954450153,
+            "completed_data_passes": 63
+          },
+          "test_errors.json": {
+            "normalized_mse": 0.020850431403014884,
+            "displacement_mae_A": 0.0055273561654267485,
+            "velocity_mae_A_per_fs": 0.0005183116553251635,
+            "selected_step": 20000,
+            "partial_test": false
+          },
+          "assessment_complete.json": {
+            "completed": 16,
+            "short_passed": 16,
+            "total": 16,
+            "structure_l1_vs_reference": {
+              "Si-Si": 0.22572325041101668,
+              "Si-O": 0.3816249788136056,
+              "O-O": 0.10285992552725193,
+              "O-Si-O": 0.0016400031647445306,
+              "Si-O-Si": 0.001351024837423163
+            }
+          }
+        },
+        {
+          "seed": 42,
+          "case": "ft_full",
+          "training_complete.json": {
+            "steps": 20000,
+            "best_val_loss": 0.01661405602286382,
+            "seconds": 3563.509037775919
+          },
+          "metrics_rows": 21,
+          "last_metric": {
+            "step": 20000,
+            "val": {
+              "normalized_mse": 0.01661405602286382,
+              "displacement_mae_A": 0.0050739495077250915,
+              "velocity_mae_A_per_fs": 0.0004568576519381362,
+              "ballistic_displacement_mae_A": 0.08455761447482639,
+              "ballistic_velocity_mae_A_per_fs": 0.004054989139337108,
+              "by_atomic_number": {
+                "8": {
+                  "displacement_mae_A": 0.005422171855267183,
+                  "velocity_mae_A_per_fs": 0.0004922170608131973
+                },
+                "14": {
+                  "displacement_mae_A": 0.0043775048673888785,
+                  "velocity_mae_A_per_fs": 0.0003861388304351289
+                }
+              },
+              "atomic_components": 1215000,
+              "seconds": 7.681845515035093
+            },
+            "best_val_loss": 0.01661405602286382,
+            "learning_rate": 0.0003,
+            "elapsed_seconds": 3563.4273353680037,
+            "completed_data_passes": 31
+          },
+          "test_errors.json": {
+            "normalized_mse": 0.014461927826021924,
+            "displacement_mae_A": 0.004713259775452163,
+            "velocity_mae_A_per_fs": 0.00042807825246956124,
+            "selected_step": 20000,
+            "partial_test": false
+          },
+          "assessment_complete.json": {
+            "completed": 0,
+            "short_passed": 16,
+            "total": 16,
+            "structure_l1_vs_reference": {
+              "Si-Si": 0.10666041848160722,
+              "Si-O": 0.3166165217926305,
+              "O-O": 0.10320611624066713,
+              "O-Si-O": 0.0008203573448665606,
+              "Si-O-Si": 0.001782324537789059
+            }
+          }
+        },
+        {
+          "seed": 42,
+          "case": "scratch_full",
+          "training_complete.json": {
+            "steps": 20000,
+            "best_val_loss": 0.02429391881997693,
+            "seconds": 3362.0897041372955
+          },
+          "metrics_rows": 21,
+          "last_metric": {
+            "step": 20000,
+            "val": {
+              "normalized_mse": 0.02429391881997693,
+              "displacement_mae_A": 0.00603439908282747,
+              "velocity_mae_A_per_fs": 0.0005605527883694496,
+              "ballistic_displacement_mae_A": 0.08455761447482639,
+              "ballistic_velocity_mae_A_per_fs": 0.004054989139337108,
+              "by_atomic_number": {
+                "8": {
+                  "displacement_mae_A": 0.006333523205180227,
+                  "velocity_mae_A_per_fs": 0.0005844713902767794
+                },
+                "14": {
+                  "displacement_mae_A": 0.00543615085872603,
+                  "velocity_mae_A_per_fs": 0.0005127155821264526
+                }
+              },
+              "atomic_components": 1215000,
+              "seconds": 7.59252514410764
+            },
+            "best_val_loss": 0.02429391881997693,
+            "learning_rate": 0.0003,
+            "elapsed_seconds": 3362.0013895919546,
+            "completed_data_passes": 31
+          },
+          "test_errors.json": {
+            "normalized_mse": 0.02157250273276749,
+            "displacement_mae_A": 0.0056255741923924825,
+            "velocity_mae_A_per_fs": 0.0005302191092153636,
+            "selected_step": 20000,
+            "partial_test": false
+          },
+          "assessment_complete.json": {
+            "completed": 1,
+            "short_passed": 16,
+            "total": 16,
+            "structure_l1_vs_reference": {
+              "Si-Si": 0.23449756371616096,
+              "Si-O": 0.42227544601037537,
+              "O-O": 0.17096198869109439,
+              "O-Si-O": 0.0014037112867753743,
+              "Si-O-Si": 0.002373769625180978
+            }
+          }
+        },
+        {
+          "seed": 42,
+          "case": "ft_half",
+          "training_complete.json": {
+            "steps": 20000,
+            "best_val_loss": 0.016924298076865112,
+            "seconds": 3312.401774771046
+          },
+          "metrics_rows": 21,
+          "last_metric": {
+            "step": 20000,
+            "val": {
+              "normalized_mse": 0.016924298076865112,
+              "displacement_mae_A": 0.005123774651735408,
+              "velocity_mae_A_per_fs": 0.00046143141837767614,
+              "ballistic_displacement_mae_A": 0.08455761447482639,
+              "ballistic_velocity_mae_A_per_fs": 0.004054989139337108,
+              "by_atomic_number": {
+                "8": {
+                  "displacement_mae_A": 0.005483277898953285,
+                  "velocity_mae_A_per_fs": 0.0004968937096036511
+                },
+                "14": {
+                  "displacement_mae_A": 0.004404768116091504,
+                  "velocity_mae_A_per_fs": 0.00039050683820689164
+                }
+              },
+              "atomic_components": 1215000,
+              "seconds": 7.452781560830772
+            },
+            "best_val_loss": 0.016924298076865112,
+            "learning_rate": 0.0003,
+            "elapsed_seconds": 3312.3175259782,
+            "completed_data_passes": 63
+          },
+          "test_errors.json": {
+            "normalized_mse": 0.014726997524622537,
+            "displacement_mae_A": 0.004752585603376475,
+            "velocity_mae_A_per_fs": 0.00043264551883862343,
+            "selected_step": 20000,
+            "partial_test": false
+          },
+          "assessment_complete.json": {
+            "completed": 15,
+            "short_passed": 15,
+            "total": 16,
+            "structure_l1_vs_reference": {
+              "Si-Si": 0.16317530374390743,
+              "Si-O": 0.602208384972421,
+              "O-O": 0.3053276592350307,
+              "O-Si-O": 0.0006741913495571489,
+              "Si-O-Si": 0.002895460549712957
+            }
+          }
+        },
+        {
+          "seed": 42,
+          "case": "scratch_half",
+          "training_complete.json": {
+            "steps": 20000,
+            "best_val_loss": 0.024471992907112026,
+            "seconds": 3217.5789039921947
+          },
+          "metrics_rows": 21,
+          "last_metric": {
+            "step": 20000,
+            "val": {
+              "normalized_mse": 0.024471992907112026,
+              "displacement_mae_A": 0.00610662723274388,
+              "velocity_mae_A_per_fs": 0.0005612922101354403,
+              "ballistic_displacement_mae_A": 0.08455761447482639,
+              "ballistic_velocity_mae_A_per_fs": 0.004054989139337108,
+              "by_atomic_number": {
+                "8": {
+                  "displacement_mae_A": 0.006383279002154315,
+                  "velocity_mae_A_per_fs": 0.0005867672361709453
+                },
+                "14": {
+                  "displacement_mae_A": 0.0055533237633881745,
+                  "velocity_mae_A_per_fs": 0.0005103421569606404
+                }
+              },
+              "atomic_components": 1215000,
+              "seconds": 7.491503973957151
+            },
+            "best_val_loss": 0.024471992907112026,
+            "learning_rate": 0.0003,
+            "elapsed_seconds": 3217.4907622467726,
+            "completed_data_passes": 63
+          },
+          "test_errors.json": {
+            "normalized_mse": 0.021678543444033024,
+            "displacement_mae_A": 0.005684759779722112,
+            "velocity_mae_A_per_fs": 0.0005306261824482262,
+            "selected_step": 20000,
+            "partial_test": false
+          },
+          "assessment_complete.json": {
+            "completed": 16,
+            "short_passed": 16,
+            "total": 16,
+            "structure_l1_vs_reference": {
+              "Si-Si": 0.4911265979354483,
+              "Si-O": 1.0050626046561795,
+              "O-O": 0.42337369898583077,
+              "O-Si-O": 0.00275753362673373,
+              "Si-O-Si": 0.004380700826855665
+            }
+          }
+        }
+      ],
+      "comparison": {
+        "complete": true,
+        "test_cases_available": 8,
+        "expected_cases": 8,
+        "rows": [
+          {
+            "seed": 42,
+            "case": "ft_full",
+            "train_pairs": 5000,
+            "selected_step": 20000,
+            "displacement_mae_A": 0.004713259775452163,
+            "velocity_mae_A_per_fs": 0.00042807825246956124,
+            "rollouts_completed": 0,
+            "short_rollouts_passed": 16,
+            "rollouts_total": 16,
+            "displacement_mae_A_improvement_pct": 16.217267531091338,
+            "velocity_mae_A_per_fs_improvement_pct": 19.26389580657587
+          },
+          {
+            "seed": 42,
+            "case": "scratch_full",
+            "train_pairs": 5000,
+            "selected_step": 20000,
+            "displacement_mae_A": 0.0056255741923924825,
+            "velocity_mae_A_per_fs": 0.0005302191092153636,
+            "rollouts_completed": 1,
+            "short_rollouts_passed": 16,
+            "rollouts_total": 16
+          },
+          {
+            "seed": 42,
+            "case": "ft_half",
+            "train_pairs": 2500,
+            "selected_step": 20000,
+            "displacement_mae_A": 0.004752585603376475,
+            "velocity_mae_A_per_fs": 0.00043264551883862343,
+            "rollouts_completed": 15,
+            "short_rollouts_passed": 15,
+            "rollouts_total": 16,
+            "displacement_mae_A_improvement_pct": 16.397776026891396,
+            "velocity_mae_A_per_fs_improvement_pct": 18.465101581971567
+          },
+          {
+            "seed": 42,
+            "case": "scratch_half",
+            "train_pairs": 2500,
+            "selected_step": 20000,
+            "displacement_mae_A": 0.005684759779722112,
+            "velocity_mae_A_per_fs": 0.0005306261824482262,
+            "rollouts_completed": 16,
+            "short_rollouts_passed": 16,
+            "rollouts_total": 16
+          },
+          {
+            "seed": 43,
+            "case": "ft_full",
+            "train_pairs": 5000,
+            "selected_step": 20000,
+            "displacement_mae_A": 0.004722055444992128,
+            "velocity_mae_A_per_fs": 0.0004412415935178843,
+            "rollouts_completed": 12,
+            "short_rollouts_passed": 15,
+            "rollouts_total": 16,
+            "displacement_mae_A_improvement_pct": 13.928769799050988,
+            "velocity_mae_A_per_fs_improvement_pct": 13.559703167975478
+          },
+          {
+            "seed": 43,
+            "case": "scratch_full",
+            "train_pairs": 5000,
+            "selected_step": 20000,
+            "displacement_mae_A": 0.005486218140449053,
+            "velocity_mae_A_per_fs": 0.0005104582118399349,
+            "rollouts_completed": 16,
+            "short_rollouts_passed": 16,
+            "rollouts_total": 16
+          },
+          {
+            "seed": 43,
+            "case": "ft_half",
+            "train_pairs": 2500,
+            "selected_step": 20000,
+            "displacement_mae_A": 0.004782413086282864,
+            "velocity_mae_A_per_fs": 0.00044587120475101863,
+            "rollouts_completed": 0,
+            "short_rollouts_passed": 14,
+            "rollouts_total": 16,
+            "displacement_mae_A_improvement_pct": 13.47738515211766,
+            "velocity_mae_A_per_fs_improvement_pct": 13.976234149837763
+          },
+          {
+            "seed": 43,
+            "case": "scratch_half",
+            "train_pairs": 2500,
+            "selected_step": 20000,
+            "displacement_mae_A": 0.0055273561654267485,
+            "velocity_mae_A_per_fs": 0.0005183116553251635,
+            "rollouts_completed": 16,
+            "short_rollouts_passed": 16,
+            "rollouts_total": 16
+          }
+        ],
+        "aggregate": {
+          "ft_full": {
+            "seeds": 2,
+            "displacement_mae_A": {
+              "mean": 0.0047176576102221455,
+              "sample_std": 6.219477576785788e-06
+            },
+            "velocity_mae_A_per_fs": {
+              "mean": 0.0004346599229937228,
+              "sample_std": 9.307887718340469e-06
+            }
+          },
+          "scratch_full": {
+            "seeds": 2,
+            "displacement_mae_A": {
+              "mean": 0.005555896166420767,
+              "sample_std": 9.853960932858397e-05
+            },
+            "velocity_mae_A_per_fs": {
+              "mean": 0.0005203386605276493,
+              "sample_std": 1.3973064536497082e-05
+            }
+          },
+          "ft_half": {
+            "seeds": 2,
+            "displacement_mae_A": {
+              "mean": 0.00476749934482967,
+              "sample_std": 2.1091215428833486e-05
+            },
+            "velocity_mae_A_per_fs": {
+              "mean": 0.00043925836179482103,
+              "sample_std": 9.351972194498034e-06
+            }
+          },
+          "scratch_half": {
+            "seeds": 2,
+            "displacement_mae_A": {
+              "mean": 0.00560605797257443,
+              "sample_std": 0.00011130116305152314
+            },
+            "velocity_mae_A_per_fs": {
+              "mean": 0.0005244689188866949,
+              "sample_std": 8.707685635823287e-06
+            }
+          }
+        },
+        "improvement_definition": "100 * (1 - finetune_MAE / same_seed_same_fraction_scratch_MAE)"
+      },
+      "jobs": [
+        {
+          "dir": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601/seed43",
+          "status.json": {
+            "stage": "succeeded",
+            "seed": 43,
+            "updated_at": "2026-12-16T19:13:16Z",
+            "results": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601/seed43/results.json"
+          },
+          "pilot_passed.json": {
+            "matched_pairs": true,
+            "updates_per_case": 200
+          },
+          "job-id.txt": "trajcast-quartz-s43-1216-091601-33844520",
+          "log_tail": "e\": false,\n  \"test_cases_available\": 8,\n  \"expected_cases\": 8,\n  \"rows\": [\n    {\n      \"seed\": 42,\n      \"case\": \"ft_full\",\n      \"train_pairs\": 5000,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.004713259775452163,\n      \"velocity_mae_A_per_fs\": 0.00042807825246956124,\n      \"rollouts_completed\": 0,\n      \"short_rollouts_passed\": 16,\n      \"rollouts_total\": 16,\n      \"displacement_mae_A_improvement_pct\": 16.217267531091338,\n      \"velocity_mae_A_per_fs_improvement_pct\": 19.26389580657587\n    },\n    {\n      \"seed\": 42,\n      \"case\": \"scratch_full\",\n      \"train_pairs\": 5000,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.0056255741923924825,\n      \"velocity_mae_A_per_fs\": 0.0005302191092153636,\n      \"rollouts_completed\": 1,\n      \"short_rollouts_passed\": 16,\n      \"rollouts_total\": 16\n    },\n    {\n      \"seed\": 42,\n      \"case\": \"ft_half\",\n      \"train_pairs\": 2500,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.004752585603376475,\n      \"velocity_mae_A_per_fs\": 0.00043264551883862343,\n      \"rollouts_completed\": 15,\n      \"short_rollouts_passed\": 15,\n      \"rollouts_total\": 16,\n      \"displacement_mae_A_improvement_pct\": 16.397776026891396,\n      \"velocity_mae_A_per_fs_improvement_pct\": 18.465101581971567\n    },\n    {\n      \"seed\": 42,\n      \"case\": \"scratch_half\",\n      \"train_pairs\": 2500,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.005684759779722112,\n      \"velocity_mae_A_per_fs\": 0.0005306261824482262\n    },\n    {\n      \"seed\": 43,\n      \"case\": \"ft_full\",\n      \"train_pairs\": 5000,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.004722055444992128,\n      \"velocity_mae_A_per_fs\": 0.0004412415935178843,\n      \"rollouts_completed\": 12,\n      \"short_rollouts_passed\": 15,\n      \"rollouts_total\": 16,\n      \"displacement_mae_A_improvement_pct\": 13.928769799050988,\n      \"velocity_mae_A_per_fs_improvement_pct\": 13.559703167975478\n    },\n    {\n      \"seed\": 43,\n      \"case\": \"scratch_full\",\n      \"train_pairs\": 5000,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.005486218140449053,\n      \"velocity_mae_A_per_fs\": 0.0005104582118399349,\n      \"rollouts_completed\": 16,\n      \"short_rollouts_passed\": 16,\n      \"rollouts_total\": 16\n    },\n    {\n      \"seed\": 43,\n      \"case\": \"ft_half\",\n      \"train_pairs\": 2500,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.004782413086282864,\n      \"velocity_mae_A_per_fs\": 0.00044587120475101863,\n      \"rollouts_completed\": 0,\n      \"short_rollouts_passed\": 14,\n      \"rollouts_total\": 16,\n      \"displacement_mae_A_improvement_pct\": 13.47738515211766,\n      \"velocity_mae_A_per_fs_improvement_pct\": 13.976234149837763\n    },\n    {\n      \"seed\": 43,\n      \"case\": \"scratch_half\",\n      \"train_pairs\": 2500,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.0055273561654267485,\n      \"velocity_mae_A_per_fs\": 0.0005183116553251635,\n      \"rollouts_completed\": 16,\n      \"short_rollouts_passed\": 16,\n      \"rollouts_total\": 16\n    }\n  ],\n  \"aggregate\": {\n    \"ft_full\": {\n      \"seeds\": 2,\n      \"displacement_mae_A\": {\n        \"mean\": 0.0047176576102221455,\n        \"sample_std\": 6.219477576785788e-06\n      },\n      \"velocity_mae_A_per_fs\": {\n        \"mean\": 0.0004346599229937228,\n        \"sample_std\": 9.307887718340469e-06\n      }\n    },\n    \"scratch_full\": {\n      \"seeds\": 2,\n      \"displacement_mae_A\": {\n        \"mean\": 0.005555896166420767,\n        \"sample_std\": 9.853960932858397e-05\n      },\n      \"velocity_mae_A_per_fs\": {\n        \"mean\": 0.0005203386605276493,\n        \"sample_std\": 1.3973064536497082e-05\n      }\n    },\n    \"ft_half\": {\n      \"seeds\": 2,\n      \"displacement_mae_A\": {\n        \"mean\": 0.00476749934482967,\n        \"sample_std\": 2.1091215428833486e-05\n      },\n      \"velocity_mae_A_per_fs\": {\n        \"mean\": 0.00043925836179482103,\n        \"sample_std\": 9.351972194498034e-06\n      }\n    },\n    \"scratch_half\": {\n      \"seeds\": 2,\n      \"displacement_mae_A\": {\n        \"mean\": 0.00560605797257443,\n        \"sample_std\": 0.00011130116305152314\n      },\n      \"velocity_mae_A_per_fs\": {\n        \"mean\": 0.0005244689188866949,\n        \"sample_std\": 8.707685635823287e-06\n      }\n    }\n  },\n  \"improvement_definition\": \"100 * (1 - finetune_MAE / same_seed_same_fraction_scratch_MAE)\"\n}\n{\"stage\": \"succeeded\", \"seed\": 43, \"updated_at\": \"2026-12-16T19:13:16Z\", \"results\": \"/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601/seed43/results.json\"}\n"
+        },
+        {
+          "dir": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601/seed42",
+          "status.json": {
+            "stage": "succeeded",
+            "seed": 42,
+            "updated_at": "2026-12-16T19:15:44Z",
+            "results": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601/seed42/results.json"
+          },
+          "pilot_passed.json": {
+            "matched_pairs": true,
+            "updates_per_case": 200
+          },
+          "job-id.txt": "trajcast-quartz-s42-1216-091601-38335691",
+          "log_tail": "42,\n      \"case\": \"ft_full\",\n      \"train_pairs\": 5000,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.004713259775452163,\n      \"velocity_mae_A_per_fs\": 0.00042807825246956124,\n      \"rollouts_completed\": 0,\n      \"short_rollouts_passed\": 16,\n      \"rollouts_total\": 16,\n      \"displacement_mae_A_improvement_pct\": 16.217267531091338,\n      \"velocity_mae_A_per_fs_improvement_pct\": 19.26389580657587\n    },\n    {\n      \"seed\": 42,\n      \"case\": \"scratch_full\",\n      \"train_pairs\": 5000,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.0056255741923924825,\n      \"velocity_mae_A_per_fs\": 0.0005302191092153636,\n      \"rollouts_completed\": 1,\n      \"short_rollouts_passed\": 16,\n      \"rollouts_total\": 16\n    },\n    {\n      \"seed\": 42,\n      \"case\": \"ft_half\",\n      \"train_pairs\": 2500,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.004752585603376475,\n      \"velocity_mae_A_per_fs\": 0.00043264551883862343,\n      \"rollouts_completed\": 15,\n      \"short_rollouts_passed\": 15,\n      \"rollouts_total\": 16,\n      \"displacement_mae_A_improvement_pct\": 16.397776026891396,\n      \"velocity_mae_A_per_fs_improvement_pct\": 18.465101581971567\n    },\n    {\n      \"seed\": 42,\n      \"case\": \"scratch_half\",\n      \"train_pairs\": 2500,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.005684759779722112,\n      \"velocity_mae_A_per_fs\": 0.0005306261824482262,\n      \"rollouts_completed\": 16,\n      \"short_rollouts_passed\": 16,\n      \"rollouts_total\": 16\n    },\n    {\n      \"seed\": 43,\n      \"case\": \"ft_full\",\n      \"train_pairs\": 5000,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.004722055444992128,\n      \"velocity_mae_A_per_fs\": 0.0004412415935178843,\n      \"rollouts_completed\": 12,\n      \"short_rollouts_passed\": 15,\n      \"rollouts_total\": 16,\n      \"displacement_mae_A_improvement_pct\": 13.928769799050988,\n      \"velocity_mae_A_per_fs_improvement_pct\": 13.559703167975478\n    },\n    {\n      \"seed\": 43,\n      \"case\": \"scratch_full\",\n      \"train_pairs\": 5000,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.005486218140449053,\n      \"velocity_mae_A_per_fs\": 0.0005104582118399349,\n      \"rollouts_completed\": 16,\n      \"short_rollouts_passed\": 16,\n      \"rollouts_total\": 16\n    },\n    {\n      \"seed\": 43,\n      \"case\": \"ft_half\",\n      \"train_pairs\": 2500,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.004782413086282864,\n      \"velocity_mae_A_per_fs\": 0.00044587120475101863,\n      \"rollouts_completed\": 0,\n      \"short_rollouts_passed\": 14,\n      \"rollouts_total\": 16,\n      \"displacement_mae_A_improvement_pct\": 13.47738515211766,\n      \"velocity_mae_A_per_fs_improvement_pct\": 13.976234149837763\n    },\n    {\n      \"seed\": 43,\n      \"case\": \"scratch_half\",\n      \"train_pairs\": 2500,\n      \"selected_step\": 20000,\n      \"displacement_mae_A\": 0.0055273561654267485,\n      \"velocity_mae_A_per_fs\": 0.0005183116553251635,\n      \"rollouts_completed\": 16,\n      \"short_rollouts_passed\": 16,\n      \"rollouts_total\": 16\n    }\n  ],\n  \"aggregate\": {\n    \"ft_full\": {\n      \"seeds\": 2,\n      \"displacement_mae_A\": {\n        \"mean\": 0.0047176576102221455,\n        \"sample_std\": 6.219477576785788e-06\n      },\n      \"velocity_mae_A_per_fs\": {\n        \"mean\": 0.0004346599229937228,\n        \"sample_std\": 9.307887718340469e-06\n      }\n    },\n    \"scratch_full\": {\n      \"seeds\": 2,\n      \"displacement_mae_A\": {\n        \"mean\": 0.005555896166420767,\n        \"sample_std\": 9.853960932858397e-05\n      },\n      \"velocity_mae_A_per_fs\": {\n        \"mean\": 0.0005203386605276493,\n        \"sample_std\": 1.3973064536497082e-05\n      }\n    },\n    \"ft_half\": {\n      \"seeds\": 2,\n      \"displacement_mae_A\": {\n        \"mean\": 0.00476749934482967,\n        \"sample_std\": 2.1091215428833486e-05\n      },\n      \"velocity_mae_A_per_fs\": {\n        \"mean\": 0.00043925836179482103,\n        \"sample_std\": 9.351972194498034e-06\n      }\n    },\n    \"scratch_half\": {\n      \"seeds\": 2,\n      \"displacement_mae_A\": {\n        \"mean\": 0.00560605797257443,\n        \"sample_std\": 0.00011130116305152314\n      },\n      \"velocity_mae_A_per_fs\": {\n        \"mean\": 0.0005244689188866949,\n        \"sample_std\": 8.707685635823287e-06\n      }\n    }\n  },\n  \"improvement_definition\": \"100 * (1 - finetune_MAE / same_seed_same_fraction_scratch_MAE)\"\n}\n{\"stage\": \"succeeded\", \"seed\": 42, \"updated_at\": \"2026-12-16T19:15:44Z\", \"results\": \"/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/20261216-091601/seed42/results.json\"}\n"
+        }
+      ]
+    },
+    {
+      "kind": "paper1500",
+      "root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854",
+      "runs": [
+        {
+          "seed": 43,
+          "case": "ft_full"
+        },
+        {
+          "seed": 43,
+          "case": "scratch_full"
+        },
+        {
+          "seed": 43,
+          "case": "ft_half"
+        },
+        {
+          "seed": 43,
+          "case": "scratch_half"
+        },
+        {
+          "seed": 42,
+          "case": "ft_full"
+        },
+        {
+          "seed": 42,
+          "case": "scratch_full"
+        },
+        {
+          "seed": 42,
+          "case": "ft_half"
+        },
+        {
+          "seed": 42,
+          "case": "scratch_half"
+        }
+      ],
+      "jobs": [
+        {
+          "dir": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/seed43",
+          "status.json": {
+            "stage": "failed",
+            "seed": 43,
+            "updated_at": "2026-12-17T11:50:49Z",
+            "error": "CalledProcessError(1, ['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/seed43/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334'])"
+          },
+          "pilot_passed.json": {
+            "paired_cases": true,
+            "steps_per_case": 50,
+            "precision": 64
+          },
+          "job-id.txt": "trajcast-quartz1500-s43-20261217061854-39451856",
+          "log_tail": "_at\": \"2026-12-17T11:50:49Z\", \"error\": \"CalledProcessError(1, ['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/seed43/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334'])\"}\nTraceback (most recent call last):\n  File \"/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/scripts/gpu_quartz_paper_worker.py\", line 69, in main\n    subprocess.run(assessment+['--checkpoint',str(official/'state_dict_e3nn.pt'),\n  File \"/mnt/shared-storage-user/zhangyusu/miniconda3/envs/PET_SOG/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/seed43/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334']' returned non-zero exit status 1.\nTraceback (most recent call last):\n  File \"/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/scripts/gpu_quartz_paper_worker.py\", line 93, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/scripts/gpu_quartz_paper_worker.py\", line 69, in main\n    subprocess.run(assessment+['--checkpoint',str(official/'state_dict_e3nn.pt'),\n  File \"/mnt/shared-storage-user/zhangyusu/miniconda3/envs/PET_SOG/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/seed43/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334']' returned non-zero exit status 1.\n"
+        },
+        {
+          "dir": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/seed42",
+          "status.json": {
+            "stage": "failed",
+            "seed": 42,
+            "updated_at": "2026-12-17T11:53:48Z",
+            "error": "CalledProcessError(1, ['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/seed42/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334'])"
+          },
+          "pilot_passed.json": {
+            "paired_cases": true,
+            "steps_per_case": 50,
+            "precision": 64
+          },
+          "job-id.txt": "trajcast-quartz1500-s42-20261217061854-44028432",
+          "log_tail": "_at\": \"2026-12-17T11:53:48Z\", \"error\": \"CalledProcessError(1, ['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/seed42/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334'])\"}\nTraceback (most recent call last):\n  File \"/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/scripts/gpu_quartz_paper_worker.py\", line 69, in main\n    subprocess.run(assessment+['--checkpoint',str(official/'state_dict_e3nn.pt'),\n  File \"/mnt/shared-storage-user/zhangyusu/miniconda3/envs/PET_SOG/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/seed42/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334']' returned non-zero exit status 1.\nTraceback (most recent call last):\n  File \"/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/scripts/gpu_quartz_paper_worker.py\", line 93, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/scripts/gpu_quartz_paper_worker.py\", line 69, in main\n    subprocess.run(assessment+['--checkpoint',str(official/'state_dict_e3nn.pt'),\n  File \"/mnt/shared-storage-user/zhangyusu/miniconda3/envs/PET_SOG/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/source/configs/quartz_paper.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/seed42/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334']' returned non-zero exit status 1.\n"
+        }
+      ],
+      "previous_attempt_failed": true,
+      "replacement_root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-repair-20261218-033941",
+      "replacement_job_ids": [
+        "trajcast-quartz1500-r-s43-20261218033941-17172381",
+        "trajcast-quartz1500-r-s42-20261218033941-29682539"
+      ]
+    },
+    {
+      "kind": "lowlr1500",
+      "root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549",
+      "runs": [
+        {
+          "seed": 43,
+          "case": "ft_full"
+        },
+        {
+          "seed": 43,
+          "case": "ft_half"
+        },
+        {
+          "seed": 42,
+          "case": "ft_full"
+        },
+        {
+          "seed": 42,
+          "case": "ft_half"
+        }
+      ],
+      "jobs": [
+        {
+          "dir": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/gpu_job",
+          "status.json": {
+            "stage": "failed",
+            "updated_at": "2026-12-17T14:33:52Z",
+            "error": "CalledProcessError(1, ['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/source/configs/quartz_low_lr_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/source/configs/quartz_low_lr.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/gpu_job/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334'])"
+          },
+          "pilot_passed.json": {
+            "cases": 4,
+            "source_epoch": 500,
+            "learning_rates": [
+              0.0001,
+              0.001
+            ]
+          },
+          "job-id.txt": "trajcast-quartz-lowlr-20261217072549-89127578",
+          "log_tail": "-17T14:33:52Z\", \"error\": \"CalledProcessError(1, ['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/source/configs/quartz_low_lr_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/source/configs/quartz_low_lr.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/gpu_job/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334'])\"}\nTraceback (most recent call last):\n  File \"/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/source/scripts/gpu_quartz_low_lr_worker.py\", line 61, in main\n    subprocess.run(assess+['--checkpoint',str(official/'state_dict_e3nn.pt'),'--official-config',str(official/'config_e3nn.yaml'),\n  File \"/mnt/shared-storage-user/zhangyusu/miniconda3/envs/PET_SOG/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/source/configs/quartz_low_lr_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/source/configs/quartz_low_lr.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/gpu_job/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334']' returned non-zero exit status 1.\nTraceback (most recent call last):\n  File \"/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/source/scripts/gpu_quartz_low_lr_worker.py\", line 80, in <module>\n    if __name__=='__main__':main()\n                            ^^^^^^\n  File \"/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/source/scripts/gpu_quartz_low_lr_worker.py\", line 61, in main\n    subprocess.run(assess+['--checkpoint',str(official/'state_dict_e3nn.pt'),'--official-config',str(official/'config_e3nn.yaml'),\n  File \"/mnt/shared-storage-user/zhangyusu/miniconda3/envs/PET_SOG/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/.venv-gpu/bin/python', '-u', '-m', 'trajcast.finetuning.paper_assess', '--plan', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/source/configs/quartz_low_lr_study.json', '--config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/source/configs/quartz_low_lr.yaml', '--checkpoint', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/state_dict_e3nn.pt', '--official-config', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/paper-protocol-20261217-061854/official_control/config_e3nn.yaml', '--output', '/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-20261217-072549/gpu_job/official_control', '--replicas', '1', '--equilibration-steps', '100', '--production-steps', '3334']' returned non-zero exit status 1.\n"
+        }
+      ],
+      "previous_attempt_failed": true,
+      "replacement_root": "/mnt/shared-storage-gpfs2/ailab-omnimat-shared/zhangyusu/TrajCast-MD/quartz_studies/low-lr-repair-20261218-033941",
+      "replacement_job_ids": [
+        "trajcast-quartz-lowlr-r-20261218033941-35230340"
+      ]
+    }
+  ],
+  "recovery_record": "/mnt/shared-storage-user/zhangyusu/Trajcast-GeoPT/validation/quartz_numpy_recovery.json",
+  "checked_at_after_repair": "2026-12-18T03:41:14.018538+00:00"
+}

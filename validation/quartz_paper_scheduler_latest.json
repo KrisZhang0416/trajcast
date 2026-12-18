@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-17T06:47:51.074428+00:00",
+  "jobs": [
+    {
+      "seed": 43,
+      "job_id": "trajcast-quartz1500-s43-20261217061854-39451856",
+      "get": "12-17 14:47:47 [INFO] rjob trajcast-quartz1500-s43-20261217061854-39451856 (showname=trajcast-quartz1500-s43-20261217061854): Inqueue\n12-17 14:47:47 [INFO]   |- task t0: 1 replicas {'active': 0, 'succeeded': 0, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-17 14:47:47 [INFO]        |- replica trajcast-quartz1500-s43-20261217061854-39451856-kg6v2: STARTING, \n",
+      "events": "12-17 06:47:22: create rjob trajcast-quartz1500-s43-20261217061854-39451856 (1)\n12-17 06:47:22: Start replica/trajcast-quartz1500-s43-20261217061854-39451856-kg6v2 (1)\n12-17 06:47:22: submit event 2026-12-17T14:47:22+08:00 LifecycleStartingStarted: Pending -> Starting (2)\n12-17 06:47:23: submit event 2026-12-17T14:47:23+08:00 LifecycleInQueueStarted: Starting -> Inqueue (1)\n"
+    },
+    {
+      "seed": 42,
+      "job_id": "trajcast-quartz1500-s42-20261217061854-44028432",
+      "get": "12-17 14:47:49 [INFO] rjob trajcast-quartz1500-s42-20261217061854-44028432 (showname=trajcast-quartz1500-s42-20261217061854): Inqueue\n12-17 14:47:49 [INFO]   |- task t0: 1 replicas {'active': 0, 'succeeded': 0, 'failed': 0, 'created_failed': 0, 'pending': 0, 'stopped': 0}\n12-17 14:47:49 [INFO]        |- replica trajcast-quartz1500-s42-20261217061854-44028432-cgvkd: STARTING, \n",
+      "events": "12-17 06:47:26: create rjob trajcast-quartz1500-s42-20261217061854-44028432 (1)\n12-17 06:47:26: Start replica/trajcast-quartz1500-s42-20261217061854-44028432-cgvkd (1)\n12-17 06:47:26: submit event 2026-12-17T14:47:26+08:00 LifecycleStartingStarted: Pending -> Starting (1)\n12-17 06:47:26: submit event 2026-12-17T14:47:26+08:00 LifecycleInQueueStarted: Pending -> Inqueue (1)\n12-17 06:47:26: submit event 2026-12-17T14:47:26+08:00 LifecycleInQueueStarted: Starting -> Inqueue (1)\n"
+    }
+  ]
+}
