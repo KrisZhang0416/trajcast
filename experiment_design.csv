@@ -1,0 +1,99 @@
+x_percent,tau,times_fs,seed,loss_protocol,status,experiment_id,kind,y_percent,stage,epochs,pretrain_checkpoint_epoch,depends_on,reuse_candidate
+25,0,[0],42,balanced-current-future-v1,planned,pre_x025_tau0_seed42,pretrain,,B,1000,,,False
+25,0,[0],42,balanced-current-future-v1,planned,md_x025_y010_tau0_pre0500_seed42,finetune,10,C,1500,500,pre_x025_tau0_seed42,False
+25,0,[0],42,balanced-current-future-v1,planned,md_x025_y025_tau0_pre0500_seed42,finetune,25,C,1500,500,pre_x025_tau0_seed42,False
+25,0,[0],42,balanced-current-future-v1,planned,md_x025_y050_tau0_pre0500_seed42,finetune,50,B,1500,500,pre_x025_tau0_seed42,False
+25,0,[0],42,balanced-current-future-v1,planned,md_x025_y100_tau0_pre0500_seed42,finetune,100,B,1500,500,pre_x025_tau0_seed42,False
+25,0,[0],43,balanced-current-future-v1,planned,pre_x025_tau0_seed43,pretrain,,B,1000,,,False
+25,0,[0],43,balanced-current-future-v1,planned,md_x025_y010_tau0_pre0500_seed43,finetune,10,C,1500,500,pre_x025_tau0_seed43,False
+25,0,[0],43,balanced-current-future-v1,planned,md_x025_y025_tau0_pre0500_seed43,finetune,25,C,1500,500,pre_x025_tau0_seed43,False
+25,0,[0],43,balanced-current-future-v1,planned,md_x025_y050_tau0_pre0500_seed43,finetune,50,B,1500,500,pre_x025_tau0_seed43,False
+25,0,[0],43,balanced-current-future-v1,planned,md_x025_y100_tau0_pre0500_seed43,finetune,100,B,1500,500,pre_x025_tau0_seed43,False
+25,1,"[0, 5]",42,balanced-current-future-v1,planned,pre_x025_tau1_seed42,pretrain,,C,1000,,,False
+25,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x025_y010_tau1_pre0500_seed42,finetune,10,C,1500,500,pre_x025_tau1_seed42,False
+25,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x025_y025_tau1_pre0500_seed42,finetune,25,C,1500,500,pre_x025_tau1_seed42,False
+25,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x025_y050_tau1_pre0500_seed42,finetune,50,C,1500,500,pre_x025_tau1_seed42,False
+25,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x025_y100_tau1_pre0500_seed42,finetune,100,C,1500,500,pre_x025_tau1_seed42,False
+25,1,"[0, 5]",43,balanced-current-future-v1,planned,pre_x025_tau1_seed43,pretrain,,C,1000,,,False
+25,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x025_y010_tau1_pre0500_seed43,finetune,10,C,1500,500,pre_x025_tau1_seed43,False
+25,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x025_y025_tau1_pre0500_seed43,finetune,25,C,1500,500,pre_x025_tau1_seed43,False
+25,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x025_y050_tau1_pre0500_seed43,finetune,50,C,1500,500,pre_x025_tau1_seed43,False
+25,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x025_y100_tau1_pre0500_seed43,finetune,100,C,1500,500,pre_x025_tau1_seed43,False
+25,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,pre_x025_tau2_seed42,pretrain,,B,1000,,,False
+25,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x025_y010_tau2_pre0500_seed42,finetune,10,C,1500,500,pre_x025_tau2_seed42,False
+25,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x025_y025_tau2_pre0500_seed42,finetune,25,C,1500,500,pre_x025_tau2_seed42,False
+25,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x025_y050_tau2_pre0500_seed42,finetune,50,B,1500,500,pre_x025_tau2_seed42,False
+25,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x025_y100_tau2_pre0500_seed42,finetune,100,B,1500,500,pre_x025_tau2_seed42,False
+25,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,pre_x025_tau2_seed43,pretrain,,B,1000,,,False
+25,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x025_y010_tau2_pre0500_seed43,finetune,10,C,1500,500,pre_x025_tau2_seed43,False
+25,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x025_y025_tau2_pre0500_seed43,finetune,25,C,1500,500,pre_x025_tau2_seed43,False
+25,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x025_y050_tau2_pre0500_seed43,finetune,50,B,1500,500,pre_x025_tau2_seed43,False
+25,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x025_y100_tau2_pre0500_seed43,finetune,100,B,1500,500,pre_x025_tau2_seed43,False
+50,0,[0],42,balanced-current-future-v1,planned,pre_x050_tau0_seed42,pretrain,,B,1000,,,False
+50,0,[0],42,balanced-current-future-v1,planned,md_x050_y010_tau0_pre0500_seed42,finetune,10,C,1500,500,pre_x050_tau0_seed42,False
+50,0,[0],42,balanced-current-future-v1,planned,md_x050_y025_tau0_pre0500_seed42,finetune,25,C,1500,500,pre_x050_tau0_seed42,False
+50,0,[0],42,balanced-current-future-v1,planned,md_x050_y050_tau0_pre0500_seed42,finetune,50,B,1500,500,pre_x050_tau0_seed42,False
+50,0,[0],42,balanced-current-future-v1,planned,md_x050_y100_tau0_pre0500_seed42,finetune,100,B,1500,500,pre_x050_tau0_seed42,False
+50,0,[0],43,balanced-current-future-v1,planned,pre_x050_tau0_seed43,pretrain,,B,1000,,,False
+50,0,[0],43,balanced-current-future-v1,planned,md_x050_y010_tau0_pre0500_seed43,finetune,10,C,1500,500,pre_x050_tau0_seed43,False
+50,0,[0],43,balanced-current-future-v1,planned,md_x050_y025_tau0_pre0500_seed43,finetune,25,C,1500,500,pre_x050_tau0_seed43,False
+50,0,[0],43,balanced-current-future-v1,planned,md_x050_y050_tau0_pre0500_seed43,finetune,50,B,1500,500,pre_x050_tau0_seed43,False
+50,0,[0],43,balanced-current-future-v1,planned,md_x050_y100_tau0_pre0500_seed43,finetune,100,B,1500,500,pre_x050_tau0_seed43,False
+50,1,"[0, 5]",42,balanced-current-future-v1,planned,pre_x050_tau1_seed42,pretrain,,C,1000,,,False
+50,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x050_y010_tau1_pre0500_seed42,finetune,10,C,1500,500,pre_x050_tau1_seed42,False
+50,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x050_y025_tau1_pre0500_seed42,finetune,25,C,1500,500,pre_x050_tau1_seed42,False
+50,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x050_y050_tau1_pre0500_seed42,finetune,50,C,1500,500,pre_x050_tau1_seed42,False
+50,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x050_y100_tau1_pre0500_seed42,finetune,100,C,1500,500,pre_x050_tau1_seed42,False
+50,1,"[0, 5]",43,balanced-current-future-v1,planned,pre_x050_tau1_seed43,pretrain,,C,1000,,,False
+50,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x050_y010_tau1_pre0500_seed43,finetune,10,C,1500,500,pre_x050_tau1_seed43,False
+50,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x050_y025_tau1_pre0500_seed43,finetune,25,C,1500,500,pre_x050_tau1_seed43,False
+50,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x050_y050_tau1_pre0500_seed43,finetune,50,C,1500,500,pre_x050_tau1_seed43,False
+50,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x050_y100_tau1_pre0500_seed43,finetune,100,C,1500,500,pre_x050_tau1_seed43,False
+50,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,pre_x050_tau2_seed42,pretrain,,B,1000,,,False
+50,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x050_y010_tau2_pre0500_seed42,finetune,10,C,1500,500,pre_x050_tau2_seed42,False
+50,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x050_y025_tau2_pre0500_seed42,finetune,25,C,1500,500,pre_x050_tau2_seed42,False
+50,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x050_y050_tau2_pre0500_seed42,finetune,50,B,1500,500,pre_x050_tau2_seed42,False
+50,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x050_y100_tau2_pre0500_seed42,finetune,100,B,1500,500,pre_x050_tau2_seed42,False
+50,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,pre_x050_tau2_seed43,pretrain,,B,1000,,,False
+50,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x050_y010_tau2_pre0500_seed43,finetune,10,C,1500,500,pre_x050_tau2_seed43,False
+50,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x050_y025_tau2_pre0500_seed43,finetune,25,C,1500,500,pre_x050_tau2_seed43,False
+50,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x050_y050_tau2_pre0500_seed43,finetune,50,B,1500,500,pre_x050_tau2_seed43,False
+50,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x050_y100_tau2_pre0500_seed43,finetune,100,B,1500,500,pre_x050_tau2_seed43,False
+100,0,[0],42,balanced-current-future-v1,planned,pre_x100_tau0_seed42,pretrain,,B,1000,,,True
+100,0,[0],42,balanced-current-future-v1,planned,md_x100_y010_tau0_pre0500_seed42,finetune,10,C,1500,500,pre_x100_tau0_seed42,False
+100,0,[0],42,balanced-current-future-v1,planned,md_x100_y025_tau0_pre0500_seed42,finetune,25,C,1500,500,pre_x100_tau0_seed42,False
+100,0,[0],42,balanced-current-future-v1,planned,md_x100_y050_tau0_pre0500_seed42,finetune,50,B,1500,500,pre_x100_tau0_seed42,False
+100,0,[0],42,balanced-current-future-v1,planned,md_x100_y100_tau0_pre0500_seed42,finetune,100,B,1500,500,pre_x100_tau0_seed42,False
+100,0,[0],43,balanced-current-future-v1,planned,pre_x100_tau0_seed43,pretrain,,B,1000,,,True
+100,0,[0],43,balanced-current-future-v1,planned,md_x100_y010_tau0_pre0500_seed43,finetune,10,C,1500,500,pre_x100_tau0_seed43,False
+100,0,[0],43,balanced-current-future-v1,planned,md_x100_y025_tau0_pre0500_seed43,finetune,25,C,1500,500,pre_x100_tau0_seed43,False
+100,0,[0],43,balanced-current-future-v1,planned,md_x100_y050_tau0_pre0500_seed43,finetune,50,B,1500,500,pre_x100_tau0_seed43,False
+100,0,[0],43,balanced-current-future-v1,planned,md_x100_y100_tau0_pre0500_seed43,finetune,100,B,1500,500,pre_x100_tau0_seed43,False
+100,1,"[0, 5]",42,balanced-current-future-v1,planned,pre_x100_tau1_seed42,pretrain,,B,1000,,,False
+100,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x100_y010_tau1_pre0500_seed42,finetune,10,C,1500,500,pre_x100_tau1_seed42,False
+100,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x100_y025_tau1_pre0500_seed42,finetune,25,C,1500,500,pre_x100_tau1_seed42,False
+100,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x100_y050_tau1_pre0500_seed42,finetune,50,B,1500,500,pre_x100_tau1_seed42,False
+100,1,"[0, 5]",42,balanced-current-future-v1,planned,md_x100_y100_tau1_pre0500_seed42,finetune,100,B,1500,500,pre_x100_tau1_seed42,False
+100,1,"[0, 5]",43,balanced-current-future-v1,planned,pre_x100_tau1_seed43,pretrain,,B,1000,,,False
+100,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x100_y010_tau1_pre0500_seed43,finetune,10,C,1500,500,pre_x100_tau1_seed43,False
+100,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x100_y025_tau1_pre0500_seed43,finetune,25,C,1500,500,pre_x100_tau1_seed43,False
+100,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x100_y050_tau1_pre0500_seed43,finetune,50,B,1500,500,pre_x100_tau1_seed43,False
+100,1,"[0, 5]",43,balanced-current-future-v1,planned,md_x100_y100_tau1_pre0500_seed43,finetune,100,B,1500,500,pre_x100_tau1_seed43,False
+100,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,pre_x100_tau2_seed42,pretrain,,B,1000,,,False
+100,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x100_y010_tau2_pre0500_seed42,finetune,10,C,1500,500,pre_x100_tau2_seed42,False
+100,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x100_y025_tau2_pre0500_seed42,finetune,25,C,1500,500,pre_x100_tau2_seed42,False
+100,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x100_y050_tau2_pre0500_seed42,finetune,50,B,1500,500,pre_x100_tau2_seed42,False
+100,2,"[0, 5, 10]",42,balanced-current-future-v1,planned,md_x100_y100_tau2_pre0500_seed42,finetune,100,B,1500,500,pre_x100_tau2_seed42,False
+100,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,pre_x100_tau2_seed43,pretrain,,B,1000,,,False
+100,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x100_y010_tau2_pre0500_seed43,finetune,10,C,1500,500,pre_x100_tau2_seed43,False
+100,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x100_y025_tau2_pre0500_seed43,finetune,25,C,1500,500,pre_x100_tau2_seed43,False
+100,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x100_y050_tau2_pre0500_seed43,finetune,50,B,1500,500,pre_x100_tau2_seed43,False
+100,2,"[0, 5, 10]",43,balanced-current-future-v1,planned,md_x100_y100_tau2_pre0500_seed43,finetune,100,B,1500,500,pre_x100_tau2_seed43,False
+0,,[],42,MD-supervised,planned,scratch_y010_seed42,scratch,10,C,1500,,,False
+0,,[],43,MD-supervised,planned,scratch_y010_seed43,scratch,10,C,1500,,,False
+0,,[],42,MD-supervised,planned,scratch_y025_seed42,scratch,25,C,1500,,,False
+0,,[],43,MD-supervised,planned,scratch_y025_seed43,scratch,25,C,1500,,,False
+0,,[],42,MD-supervised,planned,scratch_y050_seed42,scratch,50,B,1500,,,False
+0,,[],43,MD-supervised,planned,scratch_y050_seed43,scratch,50,B,1500,,,False
+0,,[],42,MD-supervised,planned,scratch_y100_seed42,scratch,100,B,1500,,,False
+0,,[],43,MD-supervised,planned,scratch_y100_seed43,scratch,100,B,1500,,,False
