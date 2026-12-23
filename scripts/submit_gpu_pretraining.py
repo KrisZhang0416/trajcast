@@ -22,7 +22,7 @@ def main():
     p.add_argument("--resume-sha256")
     p.add_argument("--epochs", type=int, default=10)
     p.add_argument("--save-epochs", type=int, nargs="+")
-    p.add_argument("--worker-script", choices=['gpu_pretrain_worker.py','gpu_temporal_worker.py','gpu_temporal_scratch_worker.py','gpu_quartz_worker.py','gpu_quartz_paper_worker.py','gpu_quartz_low_lr_worker.py'], default='gpu_pretrain_worker.py')
+    p.add_argument("--worker-script", choices=['gpu_pretrain_worker.py','gpu_temporal_worker.py','gpu_temporal_scratch_worker.py','gpu_quartz_worker.py','gpu_quartz_paper_worker.py','gpu_quartz_low_lr_worker.py','gpu_tau2_workspace_worker.py'], default='gpu_pretrain_worker.py')
     p.add_argument("--wait-for-checkpoint", action='store_true')
     a = p.parse_args()
     a.output.mkdir(parents=True, exist_ok=True)
@@ -184,6 +184,10 @@ def main():
                        'learning_rates':plan['learning_rates'],'minimum_learning_rates':plan['minimum_learning_rates'],
                        'checkpoint_verification':'SHA256 verified before launch and per fine-tuning initialization',
                        'pretrained_references':registry['seeds'],'study':plan})
+    if a.worker_script == 'gpu_tau2_workspace_worker.py':
+        record.update(initialization_mode='persistent_workspace_then_pinned_tau2_epoch1000_transfer',
+                      worker_implementation='maintained gpu_workspace.py plus CPU-only checkpoint dispatcher',
+                      early_stopping=False,source_epoch=1000,source_tau=2)
     (a.output / "allocation.json").write_text(json.dumps(record, indent=2) + "\n")
     (a.output / "job-id.txt").write_text(ids[-1] + "\n")
 

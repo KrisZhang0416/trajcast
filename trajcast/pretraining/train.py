@@ -335,6 +335,8 @@ def main():
         split="train",
         draws=config["data"]["draws_per_epoch"],
         max_structures=training.get("max_train_structures"),
+        structure_indices=(json.loads(Path(config['data']['train_indices_file']).read_text())
+                           if config['data'].get('train_indices_file') else None),
         **ds_options,
     )
     val = CachedGeometryDataset(
@@ -404,6 +406,9 @@ def main():
         "model_parameters": sum(p.numel() for p in model.parameters()),
         "dependencies": {},
         "resume_from": str(args.resume) if args.resume else None,
+        "training_structures":len(train.records),
+        "training_subset_sha256":(hashlib.sha256(Path(config['data']['train_indices_file']).read_bytes()).hexdigest()
+                                  if config['data'].get('train_indices_file') else None),
     }
     for package in (
         "torch",
@@ -524,6 +529,8 @@ def main():
                 "units": manifest["units"],
                 "metrics": entry,
                 "save_epochs": args.save_epochs,
+                "training_structures":len(train.records),
+                "training_subset_sha256":environment['training_subset_sha256'],
             }
             if args.save_epochs is not None:
                 atomic_save(checkpoint, output / f"epoch{epoch + 1:04d}.pt")

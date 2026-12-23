@@ -31,12 +31,18 @@ class CachedGeometryDataset(Dataset):
         max_structures=None,
         shard_cache_size=2,
         dtype=torch.float32,
+        structure_indices=None,
     ):
         self.root = Path(cache_dir)
         self.manifest = json.loads((self.root / "manifest.json").read_text())
         if self.manifest["label_version"] != LABEL_VERSION:
             raise ValueError("Incompatible cache label version; rebuild the cache")
         self.records = self.manifest["splits"][split]["records"]
+        if structure_indices is not None:
+            indices=list(map(int,structure_indices))
+            if len(set(indices))!=len(indices) or any(i<0 or i>=len(self.records) for i in indices):
+                raise ValueError('Invalid or duplicate structure subset indices')
+            self.records=[self.records[i] for i in indices]
         if max_structures is not None:
             self.records = self.records[:max_structures]
         if not self.records:

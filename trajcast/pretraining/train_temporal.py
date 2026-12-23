@@ -121,6 +121,7 @@ def main():
     parser.add_argument('--device',default='cuda')
     parser.add_argument('--epochs',type=int)
     parser.add_argument('--max-train-structures',type=int)
+    parser.add_argument('--train-indices',type=Path,help='Pinned training-only MP20 structure indices')
     parser.add_argument('--max-val-structures',type=int)
     parser.add_argument('--max-batches',type=int)
     parser.add_argument('--save-epochs',type=int,nargs='*')
@@ -165,8 +166,9 @@ def main():
     if hashlib.sha256((cache/'manifest.json').read_bytes()).hexdigest()!=source['cache_manifest_sha256']:
         raise ValueError('Source and temporal cache manifests differ')
     common={'cache_dir':cache,'seed':seed,'temperature':original['data']['temperature'],'times':times}
+    train_indices=json.loads(args.train_indices.read_text()) if args.train_indices else None
     train=TemporalGeometryDataset(split='train',draws=original['data']['draws_per_epoch'],
-                                  max_structures=args.max_train_structures,**common)
+                                  structure_indices=train_indices, max_structures=args.max_train_structures,**common)
     val=TemporalGeometryDataset(split='val',draws=original['data'].get('validation_draws',1),
                                 max_structures=args.max_val_structures,**common)
     if train.mapper!={int(k):int(v) for k,v in source['atom_type_mapper'].items()}:
@@ -202,7 +204,10 @@ def main():
         scales,stats=estimate_temporal_scales(train,source['scales'],config.get('normalization_structures',512))
         (args.output/'normalization.json').write_text(json.dumps(stats,indent=2)+'\n');start=0
     criterion=TemporalLoss(scales,times).to(device)
-    record={'format':TEMPORAL_VERSION,'seed':seed,'temporal_config':config,'source_epoch':source_epoch,
+    subset_audit={'train_indices_file':str(args.train_indices) if args.train_indices else None,
+                  'train_indices_sha256':hashlib.sha256(args.train_indices.read_bytes()).hexdigest() if args.train_indices else None,
+                  'train_structures':len(train.records), 'validation_structures':len(val.records)}
+    record={**subset_audit, 'format':TEMPORAL_VERSION,'seed':seed,'temporal_config':config,'source_epoch':source_epoch,
             'initialize':str(args.initialize) if args.initialize else None,'initialize_sha256':digest,'original_config':original,
             'initialization_mode':'random' if args.from_scratch else 'checkpoint',
             'initial_state_sha256':initial_state_sha256,'initial_optimizer_state_count':len(optimizer.state),
@@ -228,7 +233,7 @@ def main():
                    'future_weight':criterion.future_weight,'train':train_metrics,'val':val_metrics}
             stream.write(json.dumps(entry)+'\n');stream.flush();print(json.dumps(entry),flush=True)
             if epoch+1 in config['save_epochs']:
-                checkpoint={'format':TEMPORAL_VERSION,'model_state_dict':{k:v.detach().cpu() for k,v in model.state_dict().items()},
+                checkpoint={**subset_audit, 'format':TEMPORAL_VERSION,'model_state_dict':{k:v.detach().cpu() for k,v in model.state_dict().items()},
                             'optimizer_state_dict':optimizer.state_dict(),'scales':criterion.scales.cpu().clone(),
                             'stage_epoch_completed':epoch+1,'temporal_config':config,'initialize_sha256':digest,
                             'initialize':str(args.initialize) if args.initialize else None,'source_epoch':source_epoch,'model_config':source['model_config'],

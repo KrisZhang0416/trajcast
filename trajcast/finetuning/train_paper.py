@@ -47,13 +47,19 @@ def main():
     p.add_argument('--plan',type=Path,required=True);p.add_argument('--config',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True);p.add_argument('--seed',type=int,required=True)
     p.add_argument('--mode',choices=['scratch','finetune'],required=True)
-    p.add_argument('--fraction',choices=['full','half'],required=True);p.add_argument('--device',default='cuda')
+    p.add_argument('--fraction',choices=['full','half','y025','y010'],required=True);p.add_argument('--device',default='cuda')
     p.add_argument('--epochs',type=int);p.add_argument('--max-train-batches',type=int)
     p.add_argument('--max-validation-batches',type=int);p.add_argument('--resume',type=Path)
+    p.add_argument('--control-file',type=Path,help='Shared epoch-boundary limit/pause control; never interrupts checkpoint writes')
     args=p.parse_args();options=yaml.safe_load(args.config.read_text())
     if args.epochs is not None:options['max_epochs']=args.epochs
-    if options['precision']!=64 or options['batch_size']!=2 or options['gradient_accumulation']!=1:
-        raise ValueError('Paper training requires float64, batch2 and no accumulation')
+    if options['precision']!=64 or options['gradient_accumulation']!=1:
+        raise ValueError('Training requires float64 and no accumulation')
+    batch_size=options['batch_size']
+    if isinstance(batch_size,bool) or not isinstance(batch_size,int) or batch_size<1:
+        raise ValueError('batch_size must be a positive integer')
+    if batch_size!=2 and options.get('batch_protocol')!='measured-throughput-v1':
+        raise ValueError('Non-paper batch size requires the measured-throughput-v1 protocol')
     if options['max_epochs']<1:raise ValueError('Epoch limit must be positive')
     if args.output.exists() and any(args.output.iterdir()) and not args.resume:raise FileExistsError(args.output)
     args.output.mkdir(parents=True,exist_ok=True)
@@ -67,8 +73,18 @@ def main():
     half_hash=hashlib.sha256(half_file.read_bytes()).hexdigest()
     if half_hash!=plan['half_indices_sha256'] or half_hash!=manifest['half_indices_sha256'] or len(set(half))!=2500:
         raise ValueError('Fixed half subset changed')
-    train=MDPairs(cache,'train',half if args.fraction=='half' else None);val=MDPairs(cache,'val')
-    rms=torch.tensor(json.loads((cache/f'rms_{args.fraction}.json').read_text()),dtype=torch.float64)
+    if args.fraction in ('y025','y010'):
+        subsets=json.loads(Path(plan['subset_manifest']).read_text())['quartz']['fractions'][args.fraction]
+        subset_file=Path(subsets['indices']);rms_file=Path(subsets['rms_file'])
+        if hashlib.sha256(subset_file.read_bytes()).hexdigest()!=subsets['indices_sha256'] or hashlib.sha256(rms_file.read_bytes()).hexdigest()!=subsets['rms_sha256']:
+            raise ValueError('Pinned fraction indices or training-only RMS changed')
+        indices=json.loads(subset_file.read_text())
+        if len(indices)!=subsets['count']:raise ValueError('Subset count mismatch')
+        train=MDPairs(cache,'train',indices)
+    else:
+        train=MDPairs(cache,'train',half if args.fraction=='half' else None);rms_file=cache/f'rms_{args.fraction}.json'
+    val=MDPairs(cache,'val')
+    rms=torch.tensor(json.loads(rms_file.read_text()),dtype=torch.float64)
     config=deepcopy(registry['model_config']);config['precision']=64
     model,audit=construct_model(config,rms,args.seed,args.mode,registry['seeds'][str(args.seed)],registry['atom_type_mapper'])
     device=torch.device(args.device)
@@ -87,10 +103,11 @@ def main():
         'optimizer_parameter_groups':group_audit,
         'torch':str(torch.__version__),'gpu':torch.cuda.get_device_name(0) if device.type=='cuda' else None,
         'debug_max_train_batches':args.max_train_batches,'debug_max_validation_batches':args.max_validation_batches,
+        'user_control_file':str(args.control_file) if args.control_file else None,
         'protocol_deviations':plan['deviations'],
         'source_sha256':{f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in Path(__file__).parent.glob('*.py')}}
-    train_loader,sampler=batches(train,2,args.seed,options['num_workers'],True)
-    val_loader,_=batches(val,2,args.seed,options['num_workers'],False)
+    train_loader,sampler=batches(train,batch_size,args.seed,options['num_workers'],True)
+    val_loader,_=batches(val,options.get('validation_batch_size',batch_size),args.seed,options['num_workers'],False)
     start_epoch=0;step=0;best=float('inf');best_epoch=0;bad_epochs=0;order=[]
     if args.resume:
         source=torch.load(args.resume,map_location='cpu',weights_only=True)
@@ -119,12 +136,22 @@ def main():
             'bad_epochs':bad_epochs,'optimizer_state_dict':optimizer.state_dict(),'scheduler_state_dict':scheduler.state_dict(),
             'torch_rng_state':torch.get_rng_state(),'cuda_rng_states':torch.cuda.get_rng_state_all() if device.type=='cuda' else []},args.output/name)
     started=time.perf_counter();completed=start_epoch;stop_reason='max_epochs'
+    def requested_control():
+        control=json.loads(args.control_file.read_text()) if args.control_file and args.control_file.exists() else {}
+        cap=control.get('max_epochs',options['max_epochs'])
+        if isinstance(cap,bool) or not isinstance(cap,int) or not 1<=cap<=options['max_epochs']:
+            raise ValueError('Control epoch limit must be a positive integer within the configured budget')
+        return cap,bool(control.get('pause_after_epoch',False))
     with (args.output/'metrics.jsonl').open('a') as metrics:
         if not args.resume:
             initial=evaluate(model,val_loader,device,args.max_validation_batches)
             best=initial['normalized_mse'];save('best.pt',0)
             metrics.write(json.dumps({'epoch':0,'step':0,'val':initial,'initial':True})+'\n');metrics.flush()
         for epoch in range(start_epoch,options['max_epochs']):
+            cap,pause=requested_control()
+            if completed>=cap or pause:
+                stop_reason='user_requested_pause' if pause else ('max_epochs' if cap==options['max_epochs'] else 'user_epoch_limit')
+                break
             model.train();sampler.set_epoch(epoch);squared=0.;components=0;epoch_start=time.perf_counter()
             for i,data in enumerate(train_loader):
                 if args.max_train_batches is not None and i>=args.max_train_batches:break

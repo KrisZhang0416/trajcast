@@ -68,10 +68,18 @@ def construct_model(config,rms,seed,mode,reference,atom_type_mapper):
         path=Path(reference['checkpoint']);digest=hashlib.sha256(path.read_bytes()).hexdigest()
         if digest!=reference['sha256']:raise ValueError('Pre-training checkpoint hash mismatch')
         source=torch.load(path,map_location='cpu',weights_only=True)
-        if source['next_epoch']!=500 or source['run_config']['training']['seed']!=seed:
+        expected_epoch=reference.get('epoch',500)
+        actual_epoch=source.get('next_epoch',source.get('stage_epoch_completed'))
+        actual_seed=source.get('seed',source.get('run_config',{}).get('training',{}).get('seed'))
+        times=source.get('temporal_config',{}).get('times_fs',[0.])
+        actual_tau=len(times)-1
+        if actual_epoch!=expected_epoch or actual_seed!=seed:
             raise ValueError('Unexpected pre-training epoch/seed')
+        if 'tau' in reference and actual_tau!=reference['tau']:
+            raise ValueError('Unexpected pre-training time supervision')
         audit.update(load_pretrained_backbone(model,source,atom_type_mapper))
-        audit.update({'source_checkpoint':str(path),'source_sha256':digest,'source_epoch':500})
+        audit.update({'source_checkpoint':str(path),'source_sha256':digest,'source_epoch':actual_epoch,
+                      'source_tau':actual_tau,'source_times_fs':times,'source_format':source.get('format')})
     return model,audit
 
 
