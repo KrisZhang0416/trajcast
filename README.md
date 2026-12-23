@@ -4,6 +4,7 @@
 
 - [About TrajCast](#about-trajcast)
 - [Architecture overview](#architecture-overview) 
+- [Geometry pretraining and Quartz fine-tuning](#geometry-pretraining-and-quartz-fine-tuning)
 - [Getting Started](#getting-started)
   - [Installation](#installation)
   - [Training](#training)
@@ -378,3 +379,10 @@ paper-protocol jobs retain their frozen source and configuration. Paths and the
 allocation ID are in `validation/quartz_low_lr_plan.json` and
 `validation/quartz_low_lr_gpu_current.json`. Use
 `python scripts/monitor_quartz_low_lr.py` for current progress.
+
+
+## Geometry pretraining and Quartz fine-tuning
+
+The implemented C/P/Q geometry and velocity-directional-derivative pretraining, its shared TrajCast backbone, and the Quartz fine-tuning protocol are documented in the [Chinese technical report](docs/pretraining_finetuning_report_zh.md). The report includes the supervision formulas, equivariant readout, checkpoint transfer rules, parameter counts, and experiment settings.
+
+The MD velocity output is the **next-state velocity**, not a velocity increment. The temporal pretraining targets are generated from constant-velocity pseudo trajectories.
